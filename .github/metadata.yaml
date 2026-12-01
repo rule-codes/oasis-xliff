@@ -1,0 +1,13 @@
+# .github/metadata.yaml
+description: "Swift implementation of OASIS XLIFF Version 2.1: the XML Localisation Interchange File Format."
+topics:
+  - standards
+  - oasis
+  - xliff
+  - localization
+  - translation
+  - internationalization
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
