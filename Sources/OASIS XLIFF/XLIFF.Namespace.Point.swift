@@ -1,4 +1,4 @@
-extension XLIFF.Namespace {
+extension OASIS.XLIFF.Namespace {
 
     enum Point {
 

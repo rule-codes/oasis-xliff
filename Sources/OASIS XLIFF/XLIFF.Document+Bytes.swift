@@ -1,8 +1,8 @@
 import W3C_XML
 
-extension XLIFF.Document {
+extension OASIS.XLIFF.Document {
 
     public var bytes: [UInt8] {
-        XLIFF.Writer().document(self).encode(options: W3C.XML.Options(includeDeclaration: true))
+        OASIS.XLIFF.Writer().document(self).encode(options: W3C.XML.Options(includeDeclaration: true))
     }
 }

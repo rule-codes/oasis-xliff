@@ -1,36 +1,36 @@
 public import BCP_47
 public import W3C_XML
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct Document: Sendable, Hashable {
 
-        public var version: XLIFF.Version
+        public var version: OASIS.XLIFF.Version
 
         public var sourceLanguage: BCP47.Tag
 
         public var targetLanguage: BCP47.Tag?
 
-        public var space: XLIFF.Space?
+        public var space: OASIS.XLIFF.Space?
 
         public var language: BCP47.Tag?
 
-        public var extensions: XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions
 
-        public var files: [XLIFF.File]
+        public var files: [OASIS.XLIFF.File]
 
         public var prologue: [W3C.XML.Content]
 
         public var epilogue: [W3C.XML.Content]
 
         public init(
-            version: XLIFF.Version = .v2_1,
+            version: OASIS.XLIFF.Version = .v2_1,
             sourceLanguage: BCP47.Tag,
             targetLanguage: BCP47.Tag? = nil,
-            space: XLIFF.Space? = nil,
+            space: OASIS.XLIFF.Space? = nil,
             language: BCP47.Tag? = nil,
-            extensions: XLIFF.Extensions = XLIFF.Extensions(),
-            files: [XLIFF.File],
+            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
+            files: [OASIS.XLIFF.File],
             prologue: [W3C.XML.Content] = [],
             epilogue: [W3C.XML.Content] = []
         ) {
@@ -47,32 +47,32 @@ extension XLIFF {
     }
 }
 
-extension XLIFF.Document {
+extension OASIS.XLIFF.Document {
 
     public init(
         source: BCP47.Tag,
         target: BCP47.Tag,
-        file: XLIFF.Identifier = "f1",
-        units: [XLIFF.Unit]
-    ) throws(XLIFF.Error) {
+        file: OASIS.XLIFF.Identifier = "f1",
+        units: [OASIS.XLIFF.Unit]
+    ) throws(OASIS.XLIFF.Error) {
         self.init(
             sourceLanguage: source,
             targetLanguage: target,
-            files: [XLIFF.File(id: file, nodes: units.map(XLIFF.Node.unit))]
+            files: [OASIS.XLIFF.File(id: file, nodes: units.map(OASIS.XLIFF.Node.unit))]
         )
         try validate()
     }
 }
 
-extension XLIFF.Document {
+extension OASIS.XLIFF.Document {
 
-    public var units: [XLIFF.Unit] {
+    public var units: [OASIS.XLIFF.Unit] {
         files.flatMap(\.units)
     }
 
-    public var targets: [XLIFF.Identifier: String] {
-        var result: [XLIFF.Identifier: String] = [:]
-        var seen: Set<XLIFF.Identifier> = []
+    public var targets: [OASIS.XLIFF.Identifier: String] {
+        var result: [OASIS.XLIFF.Identifier: String] = [:]
+        var seen: Set<OASIS.XLIFF.Identifier> = []
         for unit in units where seen.insert(unit.id).inserted {
             if let text = unit.targetText {
                 result[unit.id] = text
@@ -81,7 +81,7 @@ extension XLIFF.Document {
         return result
     }
 
-    public func target(of unit: XLIFF.Identifier) -> String? {
+    public func target(of unit: OASIS.XLIFF.Identifier) -> String? {
         units.first { $0.id == unit }?.targetText
     }
 }

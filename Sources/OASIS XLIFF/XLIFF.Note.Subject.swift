@@ -1,4 +1,4 @@
-extension XLIFF.Note {
+extension OASIS.XLIFF.Note {
 
     public enum Subject: String, Sendable, Hashable, CaseIterable {
 
@@ -8,7 +8,7 @@ extension XLIFF.Note {
     }
 }
 
-extension XLIFF.Note.Subject: CustomStringConvertible {
+extension OASIS.XLIFF.Note.Subject: CustomStringConvertible {
 
     public var description: String { rawValue }
 }

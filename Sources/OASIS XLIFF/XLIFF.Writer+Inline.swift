@@ -1,13 +1,13 @@
 import W3C_XML
 
-extension XLIFF.Writer {
+extension OASIS.XLIFF.Writer {
 
-    func inline(_ content: [XLIFF.Inline]) -> [W3C.XML.Content] {
+    func inline(_ content: [OASIS.XLIFF.Inline]) -> [W3C.XML.Content] {
         var result: [W3C.XML.Content] = []
         for item in content {
             switch item {
             case .text(let text):
-                for piece in XLIFF.Inline.content(text) {
+                for piece in OASIS.XLIFF.Inline.content(text) {
                     if case .codePoint(let point) = piece {
                         result.append(.element(codePoint(point)))
                     } else if case .text(let run) = piece {
@@ -108,7 +108,7 @@ extension XLIFF.Writer {
             case .annotationEnd(let annotation):
                 var attributes = Attributes()
                 attributes.add("startRef", annotation.startReference)
-                result.append(.element(element("em", attributes, XLIFF.Extensions())))
+                result.append(.element(element("em", attributes, OASIS.XLIFF.Extensions())))
             }
         }
         return result
@@ -119,7 +119,7 @@ extension XLIFF.Writer {
         _ canCopy: Bool?,
         _ canDelete: Bool?,
         _ canOverlap: Bool?,
-        _ canReorder: XLIFF.Code.Reorder?
+        _ canReorder: OASIS.XLIFF.Code.Reorder?
     ) {
         attributes.add("canCopy", canCopy)
         attributes.add("canDelete", canDelete)
@@ -127,7 +127,7 @@ extension XLIFF.Writer {
         attributes.add("canReorder", canReorder)
     }
 
-    func codePoint(_ point: XLIFF.CodePoint) -> W3C.XML.Element {
+    func codePoint(_ point: OASIS.XLIFF.CodePoint) -> W3C.XML.Element {
         var attributes = Attributes()
         attributes.add("hex", point.hex)
         return W3C.XML.Element(name: W3C.XML.Name(local: "cp"), attributes: attributes.list)
@@ -136,7 +136,7 @@ extension XLIFF.Writer {
     func element(
         _ name: String,
         _ attributes: Attributes,
-        _ extensions: XLIFF.Extensions,
+        _ extensions: OASIS.XLIFF.Extensions,
         content: [W3C.XML.Content] = []
     ) -> W3C.XML.Element {
         W3C.XML.Element(

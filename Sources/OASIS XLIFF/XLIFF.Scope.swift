@@ -1,6 +1,6 @@
 import W3C_XML
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     struct Scope: Sendable {
 
@@ -8,14 +8,14 @@ extension XLIFF {
 
         var defaultNamespace: String?
 
-        init(bindings: [String: String] = ["xml": XLIFF.Namespace.xml], defaultNamespace: String? = nil) {
+        init(bindings: [String: String] = ["xml": OASIS.XLIFF.Namespace.xml], defaultNamespace: String? = nil) {
             self.bindings = bindings
             self.defaultNamespace = defaultNamespace
         }
     }
 }
 
-extension XLIFF.Scope {
+extension OASIS.XLIFF.Scope {
 
     func adding(_ namespaces: [W3C.XML.Namespace]) -> Self {
         var copy = self
@@ -29,20 +29,20 @@ extension XLIFF.Scope {
         return copy
     }
 
-    func element(_ name: W3C.XML.Name) throws(XLIFF.Error) -> String? {
+    func element(_ name: W3C.XML.Name) throws(OASIS.XLIFF.Error) -> String? {
         guard let prefix = name.prefix else { return defaultNamespace }
         guard let uri = bindings[prefix] else { throw .undeclaredPrefix(prefix) }
         return uri
     }
 
-    func attribute(_ name: W3C.XML.Name) throws(XLIFF.Error) -> String? {
+    func attribute(_ name: W3C.XML.Name) throws(OASIS.XLIFF.Error) -> String? {
         guard let prefix = name.prefix else { return nil }
         guard let uri = bindings[prefix] else { throw .undeclaredPrefix(prefix) }
         return uri
     }
 
-    func isCore(_ element: W3C.XML.Element) throws(XLIFF.Error) -> Bool {
-        try self.element(element.name) == XLIFF.Namespace.core
+    func isCore(_ element: W3C.XML.Element) throws(OASIS.XLIFF.Error) -> Bool {
+        try self.element(element.name) == OASIS.XLIFF.Namespace.core
     }
 
     func selfContained(_ element: W3C.XML.Element) -> W3C.XML.Element {

@@ -1,4 +1,4 @@
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct CodePoint: Sendable, Hashable {
 
@@ -10,7 +10,7 @@ extension XLIFF {
     }
 }
 
-extension XLIFF.CodePoint {
+extension OASIS.XLIFF.CodePoint {
 
     public var scalar: Unicode.Scalar? {
         Unicode.Scalar(value)

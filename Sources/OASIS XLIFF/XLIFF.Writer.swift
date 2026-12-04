@@ -2,14 +2,14 @@ import BCP_47
 import RFC_3987
 import W3C_XML
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     struct Writer {}
 }
 
-extension XLIFF.Writer {
+extension OASIS.XLIFF.Writer {
 
-    func document(_ document: XLIFF.Document) -> W3C.XML.Document {
+    func document(_ document: OASIS.XLIFF.Document) -> W3C.XML.Document {
         var attributes = Attributes()
         attributes.add("version", document.version)
         attributes.add("srcLang", document.sourceLanguage.value)
@@ -20,7 +20,7 @@ extension XLIFF.Writer {
         let root = structure(
             "xliff",
             attributes: attributes,
-            namespaces: [W3C.XML.Namespace(uri: XLIFF.Namespace.core)] + Self.prefixed(document.extensions.namespaces),
+            namespaces: [W3C.XML.Namespace(uri: OASIS.XLIFF.Namespace.core)] + Self.prefixed(document.extensions.namespaces),
             children: document.files.map { file($0, depth: 1) },
             depth: 0
         )
@@ -33,7 +33,7 @@ extension XLIFF.Writer {
     }
 }
 
-extension XLIFF.Writer {
+extension OASIS.XLIFF.Writer {
 
     static func prefixed(_ namespaces: [W3C.XML.Namespace]) -> [W3C.XML.Namespace] {
         namespaces.filter { $0.prefix != nil }
@@ -62,7 +62,7 @@ extension XLIFF.Writer {
         )
     }
 
-    func file(_ file: XLIFF.File, depth: Int) -> W3C.XML.Element {
+    func file(_ file: OASIS.XLIFF.File, depth: Int) -> W3C.XML.Element {
         var attributes = Attributes()
         attributes.add("id", file.id)
         attributes.add("canResegment", file.canResegment)
@@ -100,14 +100,14 @@ extension XLIFF.Writer {
         )
     }
 
-    func node(_ node: XLIFF.Node, depth: Int) -> W3C.XML.Element {
+    func node(_ node: OASIS.XLIFF.Node, depth: Int) -> W3C.XML.Element {
         switch node {
         case .unit(let unit): self.unit(unit, depth: depth)
         case .group(let group): self.group(group, depth: depth)
         }
     }
 
-    func group(_ group: XLIFF.Group, depth: Int) -> W3C.XML.Element {
+    func group(_ group: OASIS.XLIFF.Group, depth: Int) -> W3C.XML.Element {
         var attributes = Attributes()
         attributes.add("id", group.id)
         attributes.add("name", group.name)
@@ -133,7 +133,7 @@ extension XLIFF.Writer {
         )
     }
 
-    func unit(_ unit: XLIFF.Unit, depth: Int) -> W3C.XML.Element {
+    func unit(_ unit: OASIS.XLIFF.Unit, depth: Int) -> W3C.XML.Element {
         var attributes = Attributes()
         attributes.add("id", unit.id)
         attributes.add("name", unit.name)
@@ -203,7 +203,7 @@ extension XLIFF.Writer {
         )
     }
 
-    func notes(_ notes: [XLIFF.Note], depth: Int) -> W3C.XML.Element {
+    func notes(_ notes: [OASIS.XLIFF.Note], depth: Int) -> W3C.XML.Element {
         structure(
             "notes",
             attributes: Attributes(),
@@ -226,7 +226,7 @@ extension XLIFF.Writer {
         )
     }
 
-    func data(_ data: XLIFF.Data) -> W3C.XML.Element {
+    func data(_ data: OASIS.XLIFF.Data) -> W3C.XML.Element {
         var attributes = Attributes()
         attributes.add("id", data.id)
         attributes.add("dir", data.direction)
@@ -243,8 +243,8 @@ extension XLIFF.Writer {
         _ name: String,
         attributes: Attributes,
         namespaces: [W3C.XML.Namespace],
-        source: XLIFF.Source,
-        target: XLIFF.Target?,
+        source: OASIS.XLIFF.Source,
+        target: OASIS.XLIFF.Target?,
         depth: Int
     ) -> W3C.XML.Element {
         var sourceAttributes = Attributes()

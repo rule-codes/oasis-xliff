@@ -1,17 +1,17 @@
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public enum Node: Sendable, Hashable {
 
-        case unit(XLIFF.Unit)
+        case unit(OASIS.XLIFF.Unit)
 
-        case group(XLIFF.Group)
+        case group(OASIS.XLIFF.Group)
     }
 }
 
-extension [XLIFF.Node] {
+extension [OASIS.XLIFF.Node] {
 
-    var units: [XLIFF.Unit] {
-        var result: [XLIFF.Unit] = []
+    var units: [OASIS.XLIFF.Unit] {
+        var result: [OASIS.XLIFF.Unit] = []
         for node in self {
             switch node {
             case .unit(let unit): result.append(unit)

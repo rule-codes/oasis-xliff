@@ -1,8 +1,8 @@
-extension XLIFF.Code {
+extension OASIS.XLIFF.Code {
 
     public struct Spanning: Sendable, Hashable {
 
-        public var id: XLIFF.Identifier
+        public var id: OASIS.XLIFF.Identifier
 
         public var canCopy: Bool?
 
@@ -12,7 +12,7 @@ extension XLIFF.Code {
 
         public var canReorder: Reorder?
 
-        public var copyOf: XLIFF.Identifier?
+        public var copyOf: OASIS.XLIFF.Identifier?
 
         public var displayStart: String?
 
@@ -22,44 +22,44 @@ extension XLIFF.Code {
 
         public var equivalentEnd: String?
 
-        public var dataStart: XLIFF.Identifier?
+        public var dataStart: OASIS.XLIFF.Identifier?
 
-        public var dataEnd: XLIFF.Identifier?
+        public var dataEnd: OASIS.XLIFF.Identifier?
 
-        public var subFlowsStart: [XLIFF.Identifier]?
+        public var subFlowsStart: [OASIS.XLIFF.Identifier]?
 
-        public var subFlowsEnd: [XLIFF.Identifier]?
+        public var subFlowsEnd: [OASIS.XLIFF.Identifier]?
 
         public var type: Kind?
 
         public var subType: String?
 
-        public var direction: XLIFF.Direction?
+        public var direction: OASIS.XLIFF.Direction?
 
-        public var extensions: XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions
 
-        public var content: [XLIFF.Inline]
+        public var content: [OASIS.XLIFF.Inline]
 
         public init(
-            id: XLIFF.Identifier,
+            id: OASIS.XLIFF.Identifier,
             canCopy: Bool? = nil,
             canDelete: Bool? = nil,
             canOverlap: Bool? = nil,
             canReorder: Reorder? = nil,
-            copyOf: XLIFF.Identifier? = nil,
+            copyOf: OASIS.XLIFF.Identifier? = nil,
             displayStart: String? = nil,
             displayEnd: String? = nil,
             equivalentStart: String? = nil,
             equivalentEnd: String? = nil,
-            dataStart: XLIFF.Identifier? = nil,
-            dataEnd: XLIFF.Identifier? = nil,
-            subFlowsStart: [XLIFF.Identifier]? = nil,
-            subFlowsEnd: [XLIFF.Identifier]? = nil,
+            dataStart: OASIS.XLIFF.Identifier? = nil,
+            dataEnd: OASIS.XLIFF.Identifier? = nil,
+            subFlowsStart: [OASIS.XLIFF.Identifier]? = nil,
+            subFlowsEnd: [OASIS.XLIFF.Identifier]? = nil,
             type: Kind? = nil,
             subType: String? = nil,
-            direction: XLIFF.Direction? = nil,
-            extensions: XLIFF.Extensions = XLIFF.Extensions(),
-            content: [XLIFF.Inline] = []
+            direction: OASIS.XLIFF.Direction? = nil,
+            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
+            content: [OASIS.XLIFF.Inline] = []
         ) {
             self.id = id
             self.canCopy = canCopy

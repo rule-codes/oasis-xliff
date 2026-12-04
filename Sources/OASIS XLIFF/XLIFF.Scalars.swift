@@ -1,4 +1,4 @@
-extension XLIFF {
+extension OASIS.XLIFF {
 
     static func scalars(_ text: String) -> [Unicode.Scalar] {
         var result: [Unicode.Scalar] = []

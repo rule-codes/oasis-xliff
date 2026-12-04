@@ -1,4 +1,4 @@
-extension XLIFF.Code {
+extension OASIS.XLIFF.Code {
 
     public enum Kind: String, Sendable, Hashable, CaseIterable {
 
@@ -16,7 +16,7 @@ extension XLIFF.Code {
     }
 }
 
-extension XLIFF.Code.Kind: CustomStringConvertible {
+extension OASIS.XLIFF.Code.Kind: CustomStringConvertible {
 
     public var description: String { rawValue }
 }

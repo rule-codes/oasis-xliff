@@ -2,22 +2,22 @@ import BCP_47
 import RFC_3987
 import W3C_XML
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     struct Reader {}
 }
 
-extension XLIFF.Reader {
+extension OASIS.XLIFF.Reader {
 
-    func document(_ xml: W3C.XML.Document) throws(XLIFF.Error) -> XLIFF.Document {
+    func document(_ xml: W3C.XML.Document) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Document {
         let root = xml.root
-        let scope = XLIFF.Scope().adding(root.namespaces)
+        let scope = OASIS.XLIFF.Scope().adding(root.namespaces)
         guard try scope.isCore(root), root.name.local == "xliff" else {
             throw .unexpectedRoot(root.name.qualified)
         }
         var attributes = try Attributes(root, scope: scope)
         let versionValue = try attributes.required("version")
-        guard let version = XLIFF.Version(rawValue: versionValue) else {
+        guard let version = OASIS.XLIFF.Version(rawValue: versionValue) else {
             throw .invalidValue(versionValue, attribute: "version", on: "xliff")
         }
         let sourceValue = try attributes.required("srcLang")
@@ -28,14 +28,14 @@ extension XLIFF.Reader {
         let space = try attributes.space()
         let language = try attributes.xmlLanguage()
         let extensions = try attributes.extensions(Self.declarations(root))
-        var files: [XLIFF.File] = []
+        var files: [OASIS.XLIFF.File] = []
         for child in try structural(root, scope: scope) {
             guard try scope.adding(child.namespaces).isCore(child), child.name.local == "file" else {
                 throw .unexpectedElement(child.name.qualified, in: "xliff")
             }
             files.append(try file(child, scope: scope))
         }
-        return XLIFF.Document(
+        return OASIS.XLIFF.Document(
             version: version,
             sourceLanguage: sourceLanguage,
             targetLanguage: targetLanguage,
@@ -49,13 +49,13 @@ extension XLIFF.Reader {
     }
 }
 
-extension XLIFF.Reader {
+extension OASIS.XLIFF.Reader {
 
     static func declarations(_ element: W3C.XML.Element) -> [W3C.XML.Namespace] {
         element.namespaces.filter { $0.prefix != nil }
     }
 
-    func structural(_ element: W3C.XML.Element, scope: XLIFF.Scope) throws(XLIFF.Error) -> [W3C.XML.Element] {
+    func structural(_ element: W3C.XML.Element, scope: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> [W3C.XML.Element] {
         var result: [W3C.XML.Element] = []
         for item in element.content {
             switch item {
@@ -63,7 +63,7 @@ extension XLIFF.Reader {
                 result.append(child)
 
             case .text(let text), .cdata(let text):
-                guard text.utf8.allSatisfy(XLIFF.isWhitespace) else {
+                guard text.utf8.allSatisfy(OASIS.XLIFF.isWhitespace) else {
                     throw .unexpectedText(in: element.name.local)
                 }
 
@@ -74,21 +74,21 @@ extension XLIFF.Reader {
         return result
     }
 
-    func file(_ element: W3C.XML.Element, scope outer: XLIFF.Scope) throws(XLIFF.Error) -> XLIFF.File {
+    func file(_ element: W3C.XML.Element, scope outer: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.File {
         let scope = outer.adding(element.namespaces)
         var attributes = try Attributes(element, scope: scope)
-        let id = try XLIFF.Identifier(attributes.required("id"))
+        let id = try OASIS.XLIFF.Identifier(attributes.required("id"))
         let original = try attributes.reference("original")
         let canResegment = try attributes.boolean("canResegment")
         let translate = try attributes.boolean("translate")
-        let sourceDirection = try attributes.value("srcDir", as: XLIFF.Direction.self)
-        let targetDirection = try attributes.value("trgDir", as: XLIFF.Direction.self)
+        let sourceDirection = try attributes.value("srcDir", as: OASIS.XLIFF.Direction.self)
+        let targetDirection = try attributes.value("trgDir", as: OASIS.XLIFF.Direction.self)
         let space = try attributes.space()
         let language = try attributes.xmlLanguage()
         var extensions = try attributes.extensions(Self.declarations(element))
-        var skeleton: XLIFF.Skeleton?
-        var notes: [XLIFF.Note] = []
-        var nodes: [XLIFF.Node] = []
+        var skeleton: OASIS.XLIFF.Skeleton?
+        var notes: [OASIS.XLIFF.Note] = []
+        var nodes: [OASIS.XLIFF.Node] = []
         var phase = 0
         for child in try structural(element, scope: scope) {
             let childScope = scope.adding(child.namespaces)
@@ -119,7 +119,7 @@ extension XLIFF.Reader {
                 throw .unexpectedElement(child.name.qualified, in: "file")
             }
         }
-        return XLIFF.File(
+        return OASIS.XLIFF.File(
             id: id,
             original: original,
             canResegment: canResegment,
@@ -135,7 +135,7 @@ extension XLIFF.Reader {
         )
     }
 
-    func skeleton(_ element: W3C.XML.Element, scope outer: XLIFF.Scope) throws(XLIFF.Error) -> XLIFF.Skeleton {
+    func skeleton(_ element: W3C.XML.Element, scope outer: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Skeleton {
         let scope = outer.adding(element.namespaces)
         var attributes = try Attributes(element, scope: scope)
         let href = try attributes.reference("href")
@@ -160,24 +160,24 @@ extension XLIFF.Reader {
                 break
             }
         }
-        return XLIFF.Skeleton(href: href, namespaces: Self.declarations(element), content: content)
+        return OASIS.XLIFF.Skeleton(href: href, namespaces: Self.declarations(element), content: content)
     }
 
-    func group(_ element: W3C.XML.Element, scope outer: XLIFF.Scope) throws(XLIFF.Error) -> XLIFF.Group {
+    func group(_ element: W3C.XML.Element, scope outer: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Group {
         let scope = outer.adding(element.namespaces)
         var attributes = try Attributes(element, scope: scope)
-        let id = try XLIFF.Identifier(attributes.required("id"))
+        let id = try OASIS.XLIFF.Identifier(attributes.required("id"))
         let name = attributes.string("name")
         let canResegment = try attributes.boolean("canResegment")
         let translate = try attributes.boolean("translate")
-        let sourceDirection = try attributes.value("srcDir", as: XLIFF.Direction.self)
-        let targetDirection = try attributes.value("trgDir", as: XLIFF.Direction.self)
+        let sourceDirection = try attributes.value("srcDir", as: OASIS.XLIFF.Direction.self)
+        let targetDirection = try attributes.value("trgDir", as: OASIS.XLIFF.Direction.self)
         let type = attributes.string("type")
         let space = try attributes.space()
         let language = try attributes.xmlLanguage()
         var extensions = try attributes.extensions(Self.declarations(element))
-        var notes: [XLIFF.Note] = []
-        var nodes: [XLIFF.Node] = []
+        var notes: [OASIS.XLIFF.Note] = []
+        var nodes: [OASIS.XLIFF.Node] = []
         var phase = 0
         for child in try structural(element, scope: scope) {
             guard try scope.adding(child.namespaces).isCore(child) else {
@@ -202,7 +202,7 @@ extension XLIFF.Reader {
                 throw .unexpectedElement(child.name.qualified, in: "group")
             }
         }
-        return XLIFF.Group(
+        return OASIS.XLIFF.Group(
             id: id,
             name: name,
             canResegment: canResegment,
@@ -218,22 +218,22 @@ extension XLIFF.Reader {
         )
     }
 
-    func unit(_ element: W3C.XML.Element, scope outer: XLIFF.Scope) throws(XLIFF.Error) -> XLIFF.Unit {
+    func unit(_ element: W3C.XML.Element, scope outer: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Unit {
         let scope = outer.adding(element.namespaces)
         var attributes = try Attributes(element, scope: scope)
-        let id = try XLIFF.Identifier(attributes.required("id"))
+        let id = try OASIS.XLIFF.Identifier(attributes.required("id"))
         let name = attributes.string("name")
         let canResegment = try attributes.boolean("canResegment")
         let translate = try attributes.boolean("translate")
-        let sourceDirection = try attributes.value("srcDir", as: XLIFF.Direction.self)
-        let targetDirection = try attributes.value("trgDir", as: XLIFF.Direction.self)
+        let sourceDirection = try attributes.value("srcDir", as: OASIS.XLIFF.Direction.self)
+        let targetDirection = try attributes.value("trgDir", as: OASIS.XLIFF.Direction.self)
         let type = attributes.string("type")
         let space = try attributes.space()
         let language = try attributes.xmlLanguage()
         var extensions = try attributes.extensions(Self.declarations(element))
-        var notes: [XLIFF.Note] = []
-        var originalData: [XLIFF.Data] = []
-        var parts: [XLIFF.Unit.Part] = []
+        var notes: [OASIS.XLIFF.Note] = []
+        var originalData: [OASIS.XLIFF.Data] = []
+        var parts: [OASIS.XLIFF.Unit.Part] = []
         var phase = 0
         for child in try structural(element, scope: scope) {
             guard try scope.adding(child.namespaces).isCore(child) else {
@@ -262,7 +262,7 @@ extension XLIFF.Reader {
                 throw .unexpectedElement(child.name.qualified, in: "unit")
             }
         }
-        return XLIFF.Unit(
+        return OASIS.XLIFF.Unit(
             id: id,
             name: name,
             canResegment: canResegment,
@@ -279,10 +279,10 @@ extension XLIFF.Reader {
         )
     }
 
-    func notes(_ element: W3C.XML.Element, scope outer: XLIFF.Scope) throws(XLIFF.Error) -> [XLIFF.Note] {
+    func notes(_ element: W3C.XML.Element, scope outer: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> [OASIS.XLIFF.Note] {
         let scope = outer.adding(element.namespaces)
         try Attributes(element, scope: scope).finish()
-        var result: [XLIFF.Note] = []
+        var result: [OASIS.XLIFF.Note] = []
         for child in try structural(element, scope: scope) {
             guard try scope.adding(child.namespaces).isCore(child), child.name.local == "note" else {
                 throw .unexpectedElement(child.name.qualified, in: "notes")
@@ -295,17 +295,17 @@ extension XLIFF.Reader {
 
     func note(
         _ element: W3C.XML.Element,
-        scope outer: XLIFF.Scope,
+        scope outer: OASIS.XLIFF.Scope,
         inherited: [W3C.XML.Namespace]
-    ) throws(XLIFF.Error) -> XLIFF.Note {
+    ) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Note {
         let scope = outer.adding(element.namespaces)
         var attributes = try Attributes(element, scope: scope)
         let id = attributes.identifier("id")
-        let subject = try attributes.value("appliesTo", as: XLIFF.Note.Subject.self)
+        let subject = try attributes.value("appliesTo", as: OASIS.XLIFF.Note.Subject.self)
         let category = attributes.string("category")
         let priority = try attributes.integer("priority")
         let extensions = try attributes.extensions(inherited + Self.declarations(element))
-        return XLIFF.Note(
+        return OASIS.XLIFF.Note(
             try text(element),
             id: id,
             subject: subject,
@@ -315,7 +315,7 @@ extension XLIFF.Reader {
         )
     }
 
-    func text(_ element: W3C.XML.Element) throws(XLIFF.Error) -> String {
+    func text(_ element: W3C.XML.Element) throws(OASIS.XLIFF.Error) -> String {
         var result = ""
         for item in element.content {
             switch item {
@@ -332,22 +332,22 @@ extension XLIFF.Reader {
         return result
     }
 
-    func originalData(_ element: W3C.XML.Element, scope outer: XLIFF.Scope) throws(XLIFF.Error) -> [XLIFF.Data] {
+    func originalData(_ element: W3C.XML.Element, scope outer: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> [OASIS.XLIFF.Data] {
         let scope = outer.adding(element.namespaces)
         try Attributes(element, scope: scope).finish()
-        var result: [XLIFF.Data] = []
+        var result: [OASIS.XLIFF.Data] = []
         for child in try structural(element, scope: scope) {
             guard try scope.adding(child.namespaces).isCore(child), child.name.local == "data" else {
                 throw .unexpectedElement(child.name.qualified, in: "originalData")
             }
             let childScope = scope.adding(child.namespaces)
             var attributes = try Attributes(child, scope: childScope)
-            let id = try XLIFF.Identifier(attributes.required("id"))
-            let direction = try attributes.value("dir", as: XLIFF.Direction.self)
+            let id = try OASIS.XLIFF.Identifier(attributes.required("id"))
+            let direction = try attributes.value("dir", as: OASIS.XLIFF.Direction.self)
             let space = try attributes.space()
             try attributes.finish()
             result.append(
-                XLIFF.Data(
+                OASIS.XLIFF.Data(
                     id: id,
                     direction: direction,
                     space: space,
@@ -360,16 +360,16 @@ extension XLIFF.Reader {
         return result
     }
 
-    func segment(_ element: W3C.XML.Element, scope outer: XLIFF.Scope) throws(XLIFF.Error) -> XLIFF.Segment {
+    func segment(_ element: W3C.XML.Element, scope outer: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Segment {
         let scope = outer.adding(element.namespaces)
         var attributes = try Attributes(element, scope: scope)
         let id = attributes.identifier("id")
         let canResegment = try attributes.boolean("canResegment")
-        let state = try attributes.value("state", as: XLIFF.State.self)
+        let state = try attributes.value("state", as: OASIS.XLIFF.State.self)
         let subState = attributes.string("subState")
         try attributes.finish()
         let (source, target) = try pair(element, scope: scope)
-        return XLIFF.Segment(
+        return OASIS.XLIFF.Segment(
             id: id,
             canResegment: canResegment,
             state: state,
@@ -380,21 +380,21 @@ extension XLIFF.Reader {
         )
     }
 
-    func ignorable(_ element: W3C.XML.Element, scope outer: XLIFF.Scope) throws(XLIFF.Error) -> XLIFF.Ignorable {
+    func ignorable(_ element: W3C.XML.Element, scope outer: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Ignorable {
         let scope = outer.adding(element.namespaces)
         var attributes = try Attributes(element, scope: scope)
         let id = attributes.identifier("id")
         try attributes.finish()
         let (source, target) = try pair(element, scope: scope)
-        return XLIFF.Ignorable(id: id, namespaces: Self.declarations(element), source: source, target: target)
+        return OASIS.XLIFF.Ignorable(id: id, namespaces: Self.declarations(element), source: source, target: target)
     }
 
     func pair(
         _ element: W3C.XML.Element,
-        scope: XLIFF.Scope
-    ) throws(XLIFF.Error) -> (XLIFF.Source, XLIFF.Target?) {
-        var source: XLIFF.Source?
-        var target: XLIFF.Target?
+        scope: OASIS.XLIFF.Scope
+    ) throws(OASIS.XLIFF.Error) -> (OASIS.XLIFF.Source, OASIS.XLIFF.Target?) {
+        var source: OASIS.XLIFF.Source?
+        var target: OASIS.XLIFF.Target?
         for child in try structural(element, scope: scope) {
             let childScope = scope.adding(child.namespaces)
             guard try childScope.isCore(child) else {
@@ -406,7 +406,7 @@ extension XLIFF.Reader {
                 let language = try attributes.xmlLanguage()
                 let space = try attributes.space()
                 try attributes.finish()
-                source = XLIFF.Source(
+                source = OASIS.XLIFF.Source(
                     language: language,
                     space: space,
                     namespaces: Self.declarations(child),
@@ -419,7 +419,7 @@ extension XLIFF.Reader {
                 let space = try attributes.space()
                 let order = try attributes.integer("order")
                 try attributes.finish()
-                target = XLIFF.Target(
+                target = OASIS.XLIFF.Target(
                     language: language,
                     space: space,
                     order: order,
@@ -436,7 +436,7 @@ extension XLIFF.Reader {
     }
 }
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     static func isWhitespace(_ byte: UInt8) -> Bool {
         byte == 0x20 || byte == 0x09 || byte == 0x0A || byte == 0x0D

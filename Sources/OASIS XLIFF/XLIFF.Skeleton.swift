@@ -1,7 +1,7 @@
 public import RFC_3987
 public import W3C_XML
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct Skeleton: Sendable, Hashable {
 

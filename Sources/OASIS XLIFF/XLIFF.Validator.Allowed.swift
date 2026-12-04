@@ -1,4 +1,4 @@
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
     enum Allowed {
 

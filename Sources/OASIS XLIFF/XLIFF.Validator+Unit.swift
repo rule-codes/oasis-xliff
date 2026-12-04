@@ -1,9 +1,9 @@
 import BCP_47
 import W3C_XML
 
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
-    func unit(_ unit: XLIFF.Unit, context: Context) throws(XLIFF.Error) {
+    func unit(_ unit: OASIS.XLIFF.Unit, context: Context) throws(OASIS.XLIFF.Error) {
         let scope = context.scope.adding(unit.extensions.namespaces)
         let language = unit.language ?? context.language
         try text(unit.name, in: "unit")
@@ -14,14 +14,14 @@ extension XLIFF.Validator {
         guard unit.parts.contains(where: { if case .segment = $0 { true } else { false } }) else {
             throw .missingElement("segment", in: "unit")
         }
-        var data: Set<XLIFF.Identifier> = []
+        var data: Set<OASIS.XLIFF.Identifier> = []
         for item in unit.originalData {
             try identifier(item.id, on: "data")
             guard data.insert(item.id).inserted else {
                 throw .duplicateIdentifier(item.id, element: "data")
             }
             if item.space == .default {
-                throw .invalidValue(XLIFF.Space.default.description, attribute: "xml:space", on: "data")
+                throw .invalidValue(OASIS.XLIFF.Space.default.description, attribute: "xml:space", on: "data")
             }
             for piece in item.content {
                 switch piece {
@@ -50,12 +50,12 @@ extension XLIFF.Validator {
     }
 
     func part(
-        _ part: XLIFF.Unit.Part,
-        unit: XLIFF.Unit,
-        scope outer: XLIFF.Scope,
+        _ part: OASIS.XLIFF.Unit.Part,
+        unit: OASIS.XLIFF.Unit,
+        scope outer: OASIS.XLIFF.Scope,
         language: BCP47.Tag?,
         context: Context
-    ) throws(XLIFF.Error) {
+    ) throws(OASIS.XLIFF.Error) {
         let element: String
         let namespaces: [W3C.XML.Namespace]
         switch part {
@@ -100,16 +100,16 @@ extension XLIFF.Validator {
         }
     }
 
-    func codePoint(_ point: XLIFF.CodePoint) throws(XLIFF.Error) {
+    func codePoint(_ point: OASIS.XLIFF.CodePoint) throws(OASIS.XLIFF.Error) {
         guard point.isEncodable else {
             throw .invalidValue(point.hex, attribute: "hex", on: "cp")
         }
     }
 }
 
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
-    static func identity(_ inline: XLIFF.Inline) -> (id: XLIFF.Identifier, element: String)? {
+    static func identity(_ inline: OASIS.XLIFF.Inline) -> (id: OASIS.XLIFF.Identifier, element: String)? {
         switch inline {
         case .standalone(let code): (code.id, "ph")
         case .spanning(let code): (code.id, "pc")
@@ -121,8 +121,8 @@ extension XLIFF.Validator {
         }
     }
 
-    static func flattened(_ content: [XLIFF.Inline]) -> [XLIFF.Inline] {
-        var result: [XLIFF.Inline] = []
+    static func flattened(_ content: [OASIS.XLIFF.Inline]) -> [OASIS.XLIFF.Inline] {
+        var result: [OASIS.XLIFF.Inline] = []
         for item in content {
             result.append(item)
             switch item {

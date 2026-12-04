@@ -1,13 +1,13 @@
 import W3C_XML
 
-extension XLIFF.Reader {
+extension OASIS.XLIFF.Reader {
 
     func inline(
         _ element: W3C.XML.Element,
-        scope: XLIFF.Scope,
+        scope: OASIS.XLIFF.Scope,
         codes: Bool
-    ) throws(XLIFF.Error) -> [XLIFF.Inline] {
-        var result: [XLIFF.Inline] = []
+    ) throws(OASIS.XLIFF.Error) -> [OASIS.XLIFF.Inline] {
+        var result: [OASIS.XLIFF.Inline] = []
         for item in element.content {
             switch item {
             case .text(let text), .cdata(let text):
@@ -37,18 +37,18 @@ extension XLIFF.Reader {
         return result
     }
 
-    func codePoint(_ element: W3C.XML.Element, scope: XLIFF.Scope) throws(XLIFF.Error) -> XLIFF.CodePoint {
+    func codePoint(_ element: W3C.XML.Element, scope: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.CodePoint {
         var attributes = try Attributes(element, scope: scope)
         let hex = try attributes.required("hex")
         try attributes.finish()
         try empty(element)
-        guard let point = XLIFF.CodePoint(hex: hex) else {
+        guard let point = OASIS.XLIFF.CodePoint(hex: hex) else {
             throw .invalidValue(hex, attribute: "hex", on: "cp")
         }
         return point
     }
 
-    func empty(_ element: W3C.XML.Element) throws(XLIFF.Error) {
+    func empty(_ element: W3C.XML.Element) throws(OASIS.XLIFF.Error) {
         for item in element.content {
             switch item {
             case .element(let child):
@@ -63,24 +63,24 @@ extension XLIFF.Reader {
         }
     }
 
-    func code(_ element: W3C.XML.Element, scope: XLIFF.Scope, in parent: String) throws(XLIFF.Error) -> XLIFF.Inline {
+    func code(_ element: W3C.XML.Element, scope: OASIS.XLIFF.Scope, in parent: String) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Inline {
         var attributes = try Attributes(element, scope: scope)
         let declarations = Self.declarations(element)
         switch element.name.local {
         case "ph":
             try empty(element)
             return .standalone(
-                XLIFF.Code.Standalone(
-                    id: try XLIFF.Identifier(attributes.required("id")),
+                OASIS.XLIFF.Code.Standalone(
+                    id: try OASIS.XLIFF.Identifier(attributes.required("id")),
                     canCopy: try attributes.boolean("canCopy"),
                     canDelete: try attributes.boolean("canDelete"),
-                    canReorder: try attributes.value("canReorder", as: XLIFF.Code.Reorder.self),
+                    canReorder: try attributes.value("canReorder", as: OASIS.XLIFF.Code.Reorder.self),
                     copyOf: attributes.identifier("copyOf"),
                     display: attributes.string("disp"),
                     equivalent: attributes.string("equiv"),
                     data: attributes.identifier("dataRef"),
                     subFlows: attributes.identifiers("subFlows"),
-                    type: try attributes.value("type", as: XLIFF.Code.Kind.self),
+                    type: try attributes.value("type", as: OASIS.XLIFF.Code.Kind.self),
                     subType: attributes.string("subType"),
                     extensions: try attributes.extensions(declarations)
                 )
@@ -88,12 +88,12 @@ extension XLIFF.Reader {
 
         case "pc":
             return .spanning(
-                XLIFF.Code.Spanning(
-                    id: try XLIFF.Identifier(attributes.required("id")),
+                OASIS.XLIFF.Code.Spanning(
+                    id: try OASIS.XLIFF.Identifier(attributes.required("id")),
                     canCopy: try attributes.boolean("canCopy"),
                     canDelete: try attributes.boolean("canDelete"),
                     canOverlap: try attributes.boolean("canOverlap"),
-                    canReorder: try attributes.value("canReorder", as: XLIFF.Code.Reorder.self),
+                    canReorder: try attributes.value("canReorder", as: OASIS.XLIFF.Code.Reorder.self),
                     copyOf: attributes.identifier("copyOf"),
                     displayStart: attributes.string("dispStart"),
                     displayEnd: attributes.string("dispEnd"),
@@ -103,9 +103,9 @@ extension XLIFF.Reader {
                     dataEnd: attributes.identifier("dataRefEnd"),
                     subFlowsStart: attributes.identifiers("subFlowsStart"),
                     subFlowsEnd: attributes.identifiers("subFlowsEnd"),
-                    type: try attributes.value("type", as: XLIFF.Code.Kind.self),
+                    type: try attributes.value("type", as: OASIS.XLIFF.Code.Kind.self),
                     subType: attributes.string("subType"),
-                    direction: try attributes.value("dir", as: XLIFF.Direction.self),
+                    direction: try attributes.value("dir", as: OASIS.XLIFF.Direction.self),
                     extensions: try attributes.extensions(declarations),
                     content: try inline(element, scope: scope, codes: true)
                 )
@@ -114,21 +114,21 @@ extension XLIFF.Reader {
         case "sc":
             try empty(element)
             return .start(
-                XLIFF.Code.Start(
-                    id: try XLIFF.Identifier(attributes.required("id")),
+                OASIS.XLIFF.Code.Start(
+                    id: try OASIS.XLIFF.Identifier(attributes.required("id")),
                     isolated: try attributes.boolean("isolated"),
                     canCopy: try attributes.boolean("canCopy"),
                     canDelete: try attributes.boolean("canDelete"),
                     canOverlap: try attributes.boolean("canOverlap"),
-                    canReorder: try attributes.value("canReorder", as: XLIFF.Code.Reorder.self),
+                    canReorder: try attributes.value("canReorder", as: OASIS.XLIFF.Code.Reorder.self),
                     copyOf: attributes.identifier("copyOf"),
                     display: attributes.string("disp"),
                     equivalent: attributes.string("equiv"),
                     data: attributes.identifier("dataRef"),
                     subFlows: attributes.identifiers("subFlows"),
-                    type: try attributes.value("type", as: XLIFF.Code.Kind.self),
+                    type: try attributes.value("type", as: OASIS.XLIFF.Code.Kind.self),
                     subType: attributes.string("subType"),
-                    direction: try attributes.value("dir", as: XLIFF.Direction.self),
+                    direction: try attributes.value("dir", as: OASIS.XLIFF.Direction.self),
                     extensions: try attributes.extensions(declarations)
                 )
             )
@@ -136,32 +136,32 @@ extension XLIFF.Reader {
         case "ec":
             try empty(element)
             return .end(
-                XLIFF.Code.End(
+                OASIS.XLIFF.Code.End(
                     id: attributes.identifier("id"),
                     startReference: attributes.identifier("startRef"),
                     isolated: try attributes.boolean("isolated"),
                     canCopy: try attributes.boolean("canCopy"),
                     canDelete: try attributes.boolean("canDelete"),
                     canOverlap: try attributes.boolean("canOverlap"),
-                    canReorder: try attributes.value("canReorder", as: XLIFF.Code.Reorder.self),
+                    canReorder: try attributes.value("canReorder", as: OASIS.XLIFF.Code.Reorder.self),
                     copyOf: attributes.identifier("copyOf"),
                     display: attributes.string("disp"),
                     equivalent: attributes.string("equiv"),
                     data: attributes.identifier("dataRef"),
                     subFlows: attributes.identifiers("subFlows"),
-                    type: try attributes.value("type", as: XLIFF.Code.Kind.self),
+                    type: try attributes.value("type", as: OASIS.XLIFF.Code.Kind.self),
                     subType: attributes.string("subType"),
-                    direction: try attributes.value("dir", as: XLIFF.Direction.self),
+                    direction: try attributes.value("dir", as: OASIS.XLIFF.Direction.self),
                     extensions: try attributes.extensions(declarations)
                 )
             )
 
         case "mrk":
             return .annotation(
-                XLIFF.Annotation(
-                    id: try XLIFF.Identifier(attributes.required("id")),
+                OASIS.XLIFF.Annotation(
+                    id: try OASIS.XLIFF.Identifier(attributes.required("id")),
                     translate: try attributes.boolean("translate"),
-                    type: attributes.string("type").map(XLIFF.Annotation.Kind.init(rawValue:)),
+                    type: attributes.string("type").map(OASIS.XLIFF.Annotation.Kind.init(rawValue:)),
                     reference: attributes.string("ref"),
                     value: attributes.string("value"),
                     extensions: try attributes.extensions(declarations),
@@ -172,10 +172,10 @@ extension XLIFF.Reader {
         case "sm":
             try empty(element)
             return .annotationStart(
-                XLIFF.Annotation.Start(
-                    id: try XLIFF.Identifier(attributes.required("id")),
+                OASIS.XLIFF.Annotation.Start(
+                    id: try OASIS.XLIFF.Identifier(attributes.required("id")),
                     translate: try attributes.boolean("translate"),
-                    type: attributes.string("type").map(XLIFF.Annotation.Kind.init(rawValue:)),
+                    type: attributes.string("type").map(OASIS.XLIFF.Annotation.Kind.init(rawValue:)),
                     reference: attributes.string("ref"),
                     value: attributes.string("value"),
                     extensions: try attributes.extensions(declarations)
@@ -184,9 +184,9 @@ extension XLIFF.Reader {
 
         case "em":
             try empty(element)
-            let reference = try XLIFF.Identifier(attributes.required("startRef"))
+            let reference = try OASIS.XLIFF.Identifier(attributes.required("startRef"))
             try attributes.finish()
-            return .annotationEnd(XLIFF.Annotation.End(startReference: reference))
+            return .annotationEnd(OASIS.XLIFF.Annotation.End(startReference: reference))
 
         default:
             throw .unexpectedElement(element.name.qualified, in: parent)

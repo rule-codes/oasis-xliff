@@ -13,8 +13,8 @@ extension `XLIFF.Document Tests` {
 
 extension `XLIFF.Document Tests` {
 
-    static func parse(_ text: String) throws(XLIFF.Error) -> XLIFF.Document {
-        try XLIFF.Document(parsing: Array(text.utf8))
+    static func parse(_ text: String) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Document {
+        try OASIS.XLIFF.Document(parsing: Array(text.utf8))
     }
 
     static func document(_ body: String, target: Bool = true) -> String {
@@ -32,15 +32,15 @@ extension `XLIFF.Document Tests`.Test.Unit {
 
     @Test
     func `a document built from source and target pairs reads back its targets by unit id`() throws {
-        let document = try XLIFF.Document(
+        let document = try OASIS.XLIFF.Document(
             source: BCP47.Tag("en"),
             target: BCP47.Tag("nl"),
             units: [
-                XLIFF.Unit(id: "browse", source: "Browse", target: "Bladeren"),
-                XLIFF.Unit(id: "apps", source: "Apps"),
+                OASIS.XLIFF.Unit(id: "browse", source: "Browse", target: "Bladeren"),
+                OASIS.XLIFF.Unit(id: "apps", source: "Apps"),
             ]
         )
-        let read = try XLIFF.Document(parsing: document.bytes)
+        let read = try OASIS.XLIFF.Document(parsing: document.bytes)
         #expect(read == document)
         #expect(read.targets == ["browse": "Bladeren"])
         #expect(read.target(of: "browse") == "Bladeren")
@@ -50,10 +50,10 @@ extension `XLIFF.Document Tests`.Test.Unit {
 
     @Test
     func `the builder writes one file with one segment per unit`() throws {
-        let document = try XLIFF.Document(
+        let document = try OASIS.XLIFF.Document(
             source: BCP47.Tag("en"),
             target: BCP47.Tag("nl"),
-            units: [XLIFF.Unit(id: "browse", source: "Browse", target: "Bladeren")]
+            units: [OASIS.XLIFF.Unit(id: "browse", source: "Browse", target: "Bladeren")]
         )
         let text = String(decoding: document.bytes, as: UTF8.self)
         #expect(
@@ -75,18 +75,18 @@ extension `XLIFF.Document Tests`.Test.Unit {
 
     @Test
     func `the builder refuses units that break a constraint`() {
-        #expect(throws: XLIFF.Error.duplicateIdentifier("a", element: "unit")) {
-            try XLIFF.Document(
+        #expect(throws: OASIS.XLIFF.Error.duplicateIdentifier("a", element: "unit")) {
+            try OASIS.XLIFF.Document(
                 source: BCP47.Tag("en"),
                 target: BCP47.Tag("nl"),
-                units: [XLIFF.Unit(id: "a", source: "One"), XLIFF.Unit(id: "a", source: "Two")]
+                units: [OASIS.XLIFF.Unit(id: "a", source: "One"), OASIS.XLIFF.Unit(id: "a", source: "Two")]
             )
         }
-        #expect(throws: XLIFF.Error.invalidValue("a b", attribute: "id", on: "unit")) {
-            try XLIFF.Document(
+        #expect(throws: OASIS.XLIFF.Error.invalidValue("a b", attribute: "id", on: "unit")) {
+            try OASIS.XLIFF.Document(
                 source: BCP47.Tag("en"),
                 target: BCP47.Tag("nl"),
-                units: [XLIFF.Unit(id: "a b", source: "One")]
+                units: [OASIS.XLIFF.Unit(id: "a b", source: "One")]
             )
         }
     }
@@ -112,7 +112,7 @@ extension `XLIFF.Document Tests`.Test.Unit {
         #expect(document.sourceLanguage == (try BCP47.Tag("en")))
         #expect(document.targetLanguage == (try BCP47.Tag("nl")))
         let file = try #require(document.files.first)
-        #expect(file.notes == [XLIFF.Note("File note", id: "n1", subject: .source, category: "ui", priority: 2)])
+        #expect(file.notes == [OASIS.XLIFF.Note("File note", id: "n1", subject: .source, category: "ui", priority: 2)])
         guard case .group(let group) = file.nodes.first, case .unit(let unit) = group.nodes.first,
             case .segment(let segment) = unit.parts.first
         else {
@@ -148,12 +148,12 @@ extension `XLIFF.Document Tests`.Test.Unit {
         let content = unit.parts[0].source.content
         #expect(
             content[1]
-                == .standalone(XLIFF.Code.Standalone(id: "1", equivalent: "file", data: "d1"))
+                == .standalone(OASIS.XLIFF.Code.Standalone(id: "1", equivalent: "file", data: "d1"))
         )
         #expect(
             content[3]
                 == .spanning(
-                    XLIFF.Code.Spanning(
+                    OASIS.XLIFF.Code.Spanning(
                         id: "2",
                         dataStart: "d2",
                         dataEnd: "d3",
@@ -163,35 +163,35 @@ extension `XLIFF.Document Tests`.Test.Unit {
                     )
                 )
         )
-        #expect(content[5] == .start(XLIFF.Code.Start(id: "3", type: .fmt)))
-        #expect(content[7] == .end(XLIFF.Code.End(startReference: "3", type: .fmt)))
+        #expect(content[5] == .start(OASIS.XLIFF.Code.Start(id: "3", type: .fmt)))
+        #expect(content[7] == .end(OASIS.XLIFF.Code.End(startReference: "3", type: .fmt)))
         #expect(
             content[8]
                 == .annotation(
-                    XLIFF.Annotation(id: "m1", type: .term, reference: "https://example.com", content: [.text("term")])
+                    OASIS.XLIFF.Annotation(id: "m1", type: .term, reference: "https://example.com", content: [.text("term")])
                 )
         )
-        #expect(content[9] == .annotationStart(XLIFF.Annotation.Start(id: "m2", translate: false)))
-        #expect(content[11] == .annotationEnd(XLIFF.Annotation.End(startReference: "m2")))
-        #expect(content[12] == .codePoint(XLIFF.CodePoint(3)))
+        #expect(content[9] == .annotationStart(OASIS.XLIFF.Annotation.Start(id: "m2", translate: false)))
+        #expect(content[11] == .annotationEnd(OASIS.XLIFF.Annotation.End(startReference: "m2")))
+        #expect(content[12] == .codePoint(OASIS.XLIFF.CodePoint(3)))
         #expect(unit.originalData.map(\.content) == [[.text("%s")], [.text("<b>")], [.text("</b>")]])
-        #expect(try XLIFF.Document(parsing: document.bytes) == document)
+        #expect(try OASIS.XLIFF.Document(parsing: document.bytes) == document)
     }
 
     @Test
     func `plain text joins text, code points, equivalents and the content of pc and mrk`() throws {
-        let source = XLIFF.Source(
+        let source = OASIS.XLIFF.Source(
             content: [
                 .text("Open "),
-                .standalone(XLIFF.Code.Standalone(id: "1", equivalent: "file")),
-                .standalone(XLIFF.Code.Standalone(id: "2")),
+                .standalone(OASIS.XLIFF.Code.Standalone(id: "1", equivalent: "file")),
+                .standalone(OASIS.XLIFF.Code.Standalone(id: "2")),
                 .spanning(
-                    XLIFF.Code.Spanning(id: "3", equivalentStart: "[", equivalentEnd: "]", content: [.text("bold")])
+                    OASIS.XLIFF.Code.Spanning(id: "3", equivalentStart: "[", equivalentEnd: "]", content: [.text("bold")])
                 ),
-                .annotation(XLIFF.Annotation(id: "m", content: [.text(" term")])),
-                .annotationStart(XLIFF.Annotation.Start(id: "s")),
-                .codePoint(XLIFF.CodePoint(0x41)),
-                .codePoint(XLIFF.CodePoint(0xD800)),
+                .annotation(OASIS.XLIFF.Annotation(id: "m", content: [.text(" term")])),
+                .annotationStart(OASIS.XLIFF.Annotation.Start(id: "s")),
+                .codePoint(OASIS.XLIFF.CodePoint(0x41)),
+                .codePoint(OASIS.XLIFF.CodePoint(0xD800)),
             ]
         )
         #expect(source.text == "Open file[bold] termA\u{FFFD}")
@@ -254,17 +254,17 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
             <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="\(version)" srcLang="en">\
             <file id="f"><unit id="u"><segment><source>A</source></segment></unit></file></xliff>
             """
-        #expect(throws: XLIFF.Error.invalidValue(version, attribute: "version", on: "xliff")) {
+        #expect(throws: OASIS.XLIFF.Error.invalidValue(version, attribute: "version", on: "xliff")) {
             try `XLIFF.Document Tests`.parse(text)
         }
     }
 
     @Test
     func `a root outside the XLIFF namespace is refused`() {
-        #expect(throws: XLIFF.Error.unexpectedRoot("xliff")) {
+        #expect(throws: OASIS.XLIFF.Error.unexpectedRoot("xliff")) {
             try `XLIFF.Document Tests`.parse(#"<xliff version="2.1" srcLang="en"/>"#)
         }
-        #expect(throws: XLIFF.Error.unexpectedRoot("xliff")) {
+        #expect(throws: OASIS.XLIFF.Error.unexpectedRoot("xliff")) {
             try `XLIFF.Document Tests`.parse(
                 #"<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2" srcLang="en"/>"#
             )
@@ -273,7 +273,7 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
 
     @Test
     func `XML that is not well-formed fails with the XML error`() {
-        #expect(throws: XLIFF.Error.xml(.missingRootElement)) {
+        #expect(throws: OASIS.XLIFF.Error.xml(.missingRootElement)) {
             try `XLIFF.Document Tests`.parse("")
         }
     }
@@ -287,7 +287,7 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
         let document = try `XLIFF.Document Tests`.parse(text)
         #expect(document.version == .v2_0)
         #expect(document.units.map(\.sourceText) == ["A"])
-        #expect(try XLIFF.Document(parsing: document.bytes).units == document.units)
+        #expect(try OASIS.XLIFF.Document(parsing: document.bytes).units == document.units)
     }
 
     @Test
@@ -300,7 +300,7 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
         let document = try `XLIFF.Document Tests`.parse(text)
         let element = try #require(document.files[0].extensions.elements.first)
         #expect(element.namespaces == [W3C.XML.Namespace(prefix: "my", uri: "urn:my")])
-        #expect(try XLIFF.Document(parsing: document.bytes) == document)
+        #expect(try OASIS.XLIFF.Document(parsing: document.bytes) == document)
     }
 
     @Test
@@ -319,14 +319,14 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
 
     @Test
     func `characters XML cannot hold are written as cp and read back as text characters stay`() throws {
-        let document = try XLIFF.Document(
+        let document = try OASIS.XLIFF.Document(
             source: BCP47.Tag("en"),
             target: BCP47.Tag("nl"),
-            units: [XLIFF.Unit(id: "u", source: "Ctrl+C=\u{3}")]
+            units: [OASIS.XLIFF.Unit(id: "u", source: "Ctrl+C=\u{3}")]
         )
         let text = String(decoding: document.bytes, as: UTF8.self)
         #expect(text.contains(#"<source>Ctrl+C=<cp hex="0003"/></source>"#))
-        let read = try XLIFF.Document(parsing: document.bytes)
+        let read = try OASIS.XLIFF.Document(parsing: document.bytes)
         #expect(read.units[0].sourceText == "Ctrl+C=\u{3}")
     }
 
@@ -341,7 +341,7 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
             <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.1" srcLang="en" trgLang="nl">\
             <file id="f"><unit id="u" xml:lang="de"><segment><source>A</source></segment></unit></file></xliff>
             """
-        #expect(throws: XLIFF.Error.languageMismatch(element: "source", expected: "en", found: "de")) {
+        #expect(throws: OASIS.XLIFF.Error.languageMismatch(element: "source", expected: "en", found: "de")) {
             try `XLIFF.Document Tests`.parse(inherited)
         }
     }
@@ -367,21 +367,21 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
             <target>B</target></segment></unit>
             """
         )
-        #expect(throws: XLIFF.Error.missingNonRemovableCode("1")) {
+        #expect(throws: OASIS.XLIFF.Error.missingNonRemovableCode("1")) {
             try `XLIFF.Document Tests`.parse(text)
         }
     }
 
     @Test
     func `fragment identifiers follow the selector grammar`() throws {
-        let fragment = try XLIFF.Fragment(parsing: "#/f=f1/u=u1/t=1")
+        let fragment = try OASIS.XLIFF.Fragment(parsing: "#/f=f1/u=u1/t=1")
         #expect(fragment.isAbsolute)
         #expect(fragment.selector("f") == "f1")
         #expect(fragment.selector("t") == "1")
-        #expect(throws: XLIFF.Error.invalidFragment("#u=1/f=1")) { try XLIFF.Fragment(parsing: "#u=1/f=1") }
-        #expect(throws: XLIFF.Error.invalidFragment("#n=1/u=1")) { try XLIFF.Fragment(parsing: "#n=1/u=1") }
-        #expect(throws: XLIFF.Error.invalidFragment("#x=1")) { try XLIFF.Fragment(parsing: "#x=1") }
-        #expect(try XLIFF.Fragment(parsing: "#f=f1/tbx=t1").selector("tbx") == "t1")
-        #expect(throws: XLIFF.Error.invalidFragment("n=1")) { try XLIFF.Fragment(parsing: "n=1") }
+        #expect(throws: OASIS.XLIFF.Error.invalidFragment("#u=1/f=1")) { try OASIS.XLIFF.Fragment(parsing: "#u=1/f=1") }
+        #expect(throws: OASIS.XLIFF.Error.invalidFragment("#n=1/u=1")) { try OASIS.XLIFF.Fragment(parsing: "#n=1/u=1") }
+        #expect(throws: OASIS.XLIFF.Error.invalidFragment("#x=1")) { try OASIS.XLIFF.Fragment(parsing: "#x=1") }
+        #expect(try OASIS.XLIFF.Fragment(parsing: "#f=f1/tbx=t1").selector("tbx") == "t1")
+        #expect(throws: OASIS.XLIFF.Error.invalidFragment("n=1")) { try OASIS.XLIFF.Fragment(parsing: "n=1") }
     }
 }

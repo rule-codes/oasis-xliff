@@ -1,10 +1,10 @@
 public import BCP_47
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct Unit: Sendable, Hashable {
 
-        public var id: XLIFF.Identifier
+        public var id: OASIS.XLIFF.Identifier
 
         public var name: String?
 
@@ -12,37 +12,37 @@ extension XLIFF {
 
         public var translate: Bool?
 
-        public var sourceDirection: XLIFF.Direction?
+        public var sourceDirection: OASIS.XLIFF.Direction?
 
-        public var targetDirection: XLIFF.Direction?
+        public var targetDirection: OASIS.XLIFF.Direction?
 
-        public var space: XLIFF.Space?
+        public var space: OASIS.XLIFF.Space?
 
         public var language: BCP47.Tag?
 
         public var type: String?
 
-        public var extensions: XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions
 
-        public var notes: [XLIFF.Note]
+        public var notes: [OASIS.XLIFF.Note]
 
-        public var originalData: [XLIFF.Data]
+        public var originalData: [OASIS.XLIFF.Data]
 
         public var parts: [Part]
 
         public init(
-            id: XLIFF.Identifier,
+            id: OASIS.XLIFF.Identifier,
             name: String? = nil,
             canResegment: Bool? = nil,
             translate: Bool? = nil,
-            sourceDirection: XLIFF.Direction? = nil,
-            targetDirection: XLIFF.Direction? = nil,
-            space: XLIFF.Space? = nil,
+            sourceDirection: OASIS.XLIFF.Direction? = nil,
+            targetDirection: OASIS.XLIFF.Direction? = nil,
+            space: OASIS.XLIFF.Space? = nil,
             language: BCP47.Tag? = nil,
             type: String? = nil,
-            extensions: XLIFF.Extensions = XLIFF.Extensions(),
-            notes: [XLIFF.Note] = [],
-            originalData: [XLIFF.Data] = [],
+            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
+            notes: [OASIS.XLIFF.Note] = [],
+            originalData: [OASIS.XLIFF.Data] = [],
             parts: [Part]
         ) {
             self.id = id
@@ -60,17 +60,17 @@ extension XLIFF {
             self.parts = parts
         }
 
-        public init(id: XLIFF.Identifier, source: String, target: String? = nil, notes: [XLIFF.Note] = []) {
+        public init(id: OASIS.XLIFF.Identifier, source: String, target: String? = nil, notes: [OASIS.XLIFF.Note] = []) {
             self.init(
                 id: id,
                 notes: notes,
-                parts: [.segment(XLIFF.Segment(source: XLIFF.Source(source), target: target.map { XLIFF.Target($0) }))]
+                parts: [.segment(OASIS.XLIFF.Segment(source: OASIS.XLIFF.Source(source), target: target.map { OASIS.XLIFF.Target($0) }))]
             )
         }
     }
 }
 
-extension XLIFF.Unit {
+extension OASIS.XLIFF.Unit {
 
     public var sourceText: String {
         parts.map(\.source.text).joined()

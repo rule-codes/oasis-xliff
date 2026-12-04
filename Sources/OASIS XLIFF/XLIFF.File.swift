@@ -1,11 +1,11 @@
 public import BCP_47
 public import RFC_3987
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct File: Sendable, Hashable {
 
-        public var id: XLIFF.Identifier
+        public var id: OASIS.XLIFF.Identifier
 
         public var original: IETF.RFC.`3987`.IRI.Reference?
 
@@ -13,35 +13,35 @@ extension XLIFF {
 
         public var translate: Bool?
 
-        public var sourceDirection: XLIFF.Direction?
+        public var sourceDirection: OASIS.XLIFF.Direction?
 
-        public var targetDirection: XLIFF.Direction?
+        public var targetDirection: OASIS.XLIFF.Direction?
 
-        public var space: XLIFF.Space?
+        public var space: OASIS.XLIFF.Space?
 
         public var language: BCP47.Tag?
 
-        public var skeleton: XLIFF.Skeleton?
+        public var skeleton: OASIS.XLIFF.Skeleton?
 
-        public var extensions: XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions
 
-        public var notes: [XLIFF.Note]
+        public var notes: [OASIS.XLIFF.Note]
 
-        public var nodes: [XLIFF.Node]
+        public var nodes: [OASIS.XLIFF.Node]
 
         public init(
-            id: XLIFF.Identifier,
+            id: OASIS.XLIFF.Identifier,
             original: IETF.RFC.`3987`.IRI.Reference? = nil,
             canResegment: Bool? = nil,
             translate: Bool? = nil,
-            sourceDirection: XLIFF.Direction? = nil,
-            targetDirection: XLIFF.Direction? = nil,
-            space: XLIFF.Space? = nil,
+            sourceDirection: OASIS.XLIFF.Direction? = nil,
+            targetDirection: OASIS.XLIFF.Direction? = nil,
+            space: OASIS.XLIFF.Space? = nil,
             language: BCP47.Tag? = nil,
-            skeleton: XLIFF.Skeleton? = nil,
-            extensions: XLIFF.Extensions = XLIFF.Extensions(),
-            notes: [XLIFF.Note] = [],
-            nodes: [XLIFF.Node]
+            skeleton: OASIS.XLIFF.Skeleton? = nil,
+            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
+            notes: [OASIS.XLIFF.Note] = [],
+            nodes: [OASIS.XLIFF.Node]
         ) {
             self.id = id
             self.original = original
@@ -59,7 +59,7 @@ extension XLIFF {
     }
 }
 
-extension XLIFF.File {
+extension OASIS.XLIFF.File {
 
-    public var units: [XLIFF.Unit] { nodes.units }
+    public var units: [OASIS.XLIFF.Unit] { nodes.units }
 }

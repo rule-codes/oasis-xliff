@@ -1,6 +1,6 @@
 import W3C_XML
 
-extension XLIFF.Writer {
+extension OASIS.XLIFF.Writer {
 
     struct Attributes {
 
@@ -8,7 +8,7 @@ extension XLIFF.Writer {
     }
 }
 
-extension XLIFF.Writer.Attributes {
+extension OASIS.XLIFF.Writer.Attributes {
 
     mutating func add(_ name: String, _ value: String?) {
         if let value {
@@ -22,7 +22,7 @@ extension XLIFF.Writer.Attributes {
         }
     }
 
-    mutating func add(_ name: String, _ value: XLIFF.Identifier?) {
+    mutating func add(_ name: String, _ value: OASIS.XLIFF.Identifier?) {
         add(name, value?.value)
     }
 
@@ -30,7 +30,7 @@ extension XLIFF.Writer.Attributes {
         add(name, value.map { $0 ? "yes" : "no" })
     }
 
-    mutating func add(_ name: String, _ value: [XLIFF.Identifier]?) {
+    mutating func add(_ name: String, _ value: [OASIS.XLIFF.Identifier]?) {
         add(name, value.map { $0.map(\.value).joined(separator: " ") })
     }
 

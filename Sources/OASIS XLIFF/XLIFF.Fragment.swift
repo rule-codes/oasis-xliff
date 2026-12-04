@@ -1,4 +1,4 @@
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct Fragment: Sendable, Hashable {
 
@@ -6,7 +6,7 @@ extension XLIFF {
 
         public let selectors: [Selector]
 
-        public init(parsing text: String) throws(XLIFF.Error) {
+        public init(parsing text: String) throws(OASIS.XLIFF.Error) {
             guard text.hasPrefix("#") else { throw .invalidFragment(text) }
             var body = Substring(text.dropFirst())
             isAbsolute = body.hasPrefix("/")
@@ -18,8 +18,8 @@ extension XLIFF {
                 let pieces = part.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
                 let selector =
                     pieces.count == 2
-                    ? Selector(prefix: String(pieces[0]), id: XLIFF.Identifier(String(pieces[1])))
-                    : Selector(prefix: nil, id: XLIFF.Identifier(String(part)))
+                    ? Selector(prefix: String(pieces[0]), id: OASIS.XLIFF.Identifier(String(pieces[1])))
+                    : Selector(prefix: nil, id: OASIS.XLIFF.Identifier(String(part)))
                 guard selector.id.isToken, selector.prefix.map(\.isToken) ?? true else {
                     throw .invalidFragment(text)
                 }
@@ -46,9 +46,9 @@ extension XLIFF {
     }
 }
 
-extension XLIFF.Fragment {
+extension OASIS.XLIFF.Fragment {
 
-    public func selector(_ prefix: String?) -> XLIFF.Identifier? {
+    public func selector(_ prefix: String?) -> OASIS.XLIFF.Identifier? {
         selectors.first { $0.prefix == prefix }?.id
     }
 }
@@ -56,6 +56,6 @@ extension XLIFF.Fragment {
 extension String {
 
     fileprivate var isToken: Bool {
-        XLIFF.Identifier(self).isToken
+        OASIS.XLIFF.Identifier(self).isToken
     }
 }

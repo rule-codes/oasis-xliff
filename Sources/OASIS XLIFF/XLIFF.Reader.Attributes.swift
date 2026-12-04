@@ -2,7 +2,7 @@ import BCP_47
 import RFC_3987
 import W3C_XML
 
-extension XLIFF.Reader {
+extension OASIS.XLIFF.Reader {
 
     struct Attributes {
 
@@ -14,7 +14,7 @@ extension XLIFF.Reader {
 
         var foreign: [W3C.XML.Attribute]
 
-        init(_ element: W3C.XML.Element, scope: XLIFF.Scope) throws(XLIFF.Error) {
+        init(_ element: W3C.XML.Element, scope: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) {
             self.element = element.name.local
             self.core = [:]
             self.xml = [:]
@@ -24,10 +24,10 @@ extension XLIFF.Reader {
                 case nil:
                     core[attribute.name.local] = attribute.value
 
-                case XLIFF.Namespace.xml:
+                case OASIS.XLIFF.Namespace.xml:
                     xml[attribute.name.local] = attribute.value
 
-                case XLIFF.Namespace.core:
+                case OASIS.XLIFF.Namespace.core:
                     throw .unexpectedAttribute(attribute.name.qualified, on: self.element)
 
                 default:
@@ -38,31 +38,31 @@ extension XLIFF.Reader {
     }
 }
 
-extension XLIFF.Reader.Attributes {
+extension OASIS.XLIFF.Reader.Attributes {
 
     mutating func string(_ name: String) -> String? {
         core.removeValue(forKey: name)
     }
 
-    mutating func required(_ name: String) throws(XLIFF.Error) -> String {
+    mutating func required(_ name: String) throws(OASIS.XLIFF.Error) -> String {
         guard let value = string(name) else {
             throw .missingAttribute(name, on: element)
         }
         return value
     }
 
-    mutating func identifier(_ name: String) -> XLIFF.Identifier? {
-        string(name).map { XLIFF.Identifier($0) }
+    mutating func identifier(_ name: String) -> OASIS.XLIFF.Identifier? {
+        string(name).map { OASIS.XLIFF.Identifier($0) }
     }
 
-    mutating func identifiers(_ name: String) -> [XLIFF.Identifier]? {
+    mutating func identifiers(_ name: String) -> [OASIS.XLIFF.Identifier]? {
         string(name).map { value in
             value.split(whereSeparator: { $0 == " " || $0 == "\t" || $0 == "\n" || $0 == "\r" })
-                .map { XLIFF.Identifier(String($0)) }
+                .map { OASIS.XLIFF.Identifier(String($0)) }
         }
     }
 
-    mutating func boolean(_ name: String) throws(XLIFF.Error) -> Bool? {
+    mutating func boolean(_ name: String) throws(OASIS.XLIFF.Error) -> Bool? {
         guard let value = string(name) else { return nil }
         switch value {
         case "yes": return true
@@ -74,7 +74,7 @@ extension XLIFF.Reader.Attributes {
     mutating func value<Value: RawRepresentable>(
         _ name: String,
         as type: Value.Type
-    ) throws(XLIFF.Error) -> Value? where Value.RawValue == String {
+    ) throws(OASIS.XLIFF.Error) -> Value? where Value.RawValue == String {
         guard let value = string(name) else { return nil }
         guard let result = Value(rawValue: value) else {
             throw .invalidValue(value, attribute: name, on: element)
@@ -82,7 +82,7 @@ extension XLIFF.Reader.Attributes {
         return result
     }
 
-    mutating func reference(_ name: String) throws(XLIFF.Error) -> IETF.RFC.`3987`.IRI.Reference? {
+    mutating func reference(_ name: String) throws(OASIS.XLIFF.Error) -> IETF.RFC.`3987`.IRI.Reference? {
         guard let value = string(name) else { return nil }
         do {
             return try IETF.RFC.`3987`.IRI.Reference(value)
@@ -91,7 +91,7 @@ extension XLIFF.Reader.Attributes {
         }
     }
 
-    mutating func integer(_ name: String) throws(XLIFF.Error) -> UInt? {
+    mutating func integer(_ name: String) throws(OASIS.XLIFF.Error) -> UInt? {
         guard let value = string(name) else { return nil }
         guard !value.isEmpty, value.utf8.allSatisfy({ (0x30...0x39).contains($0) }), let result = UInt(value)
         else {
@@ -100,7 +100,7 @@ extension XLIFF.Reader.Attributes {
         return result
     }
 
-    mutating func language(_ value: String?, attribute name: String) throws(XLIFF.Error) -> BCP47.Tag? {
+    mutating func language(_ value: String?, attribute name: String) throws(OASIS.XLIFF.Error) -> BCP47.Tag? {
         guard let value else { return nil }
         do {
             return try BCP47.Tag(value)
@@ -109,19 +109,19 @@ extension XLIFF.Reader.Attributes {
         }
     }
 
-    mutating func space() throws(XLIFF.Error) -> XLIFF.Space? {
+    mutating func space() throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Space? {
         guard let value = xml.removeValue(forKey: "space") else { return nil }
-        guard let space = XLIFF.Space(rawValue: value) else {
+        guard let space = OASIS.XLIFF.Space(rawValue: value) else {
             throw .invalidValue(value, attribute: "xml:space", on: element)
         }
         return space
     }
 
-    mutating func xmlLanguage() throws(XLIFF.Error) -> BCP47.Tag? {
+    mutating func xmlLanguage() throws(OASIS.XLIFF.Error) -> BCP47.Tag? {
         try language(xml.removeValue(forKey: "lang"), attribute: "xml:lang")
     }
 
-    func finish() throws(XLIFF.Error) {
+    func finish() throws(OASIS.XLIFF.Error) {
         if let name = core.keys.sorted().first {
             throw .unexpectedAttribute(name, on: element)
         }
@@ -133,7 +133,7 @@ extension XLIFF.Reader.Attributes {
         }
     }
 
-    func extensions(_ namespaces: [W3C.XML.Namespace]) throws(XLIFF.Error) -> XLIFF.Extensions {
+    func extensions(_ namespaces: [W3C.XML.Namespace]) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Extensions {
         if let name = core.keys.sorted().first {
             throw .unexpectedAttribute(name, on: element)
         }
@@ -141,6 +141,6 @@ extension XLIFF.Reader.Attributes {
             W3C.XML.Attribute(name: W3C.XML.Name(local: key, prefix: "xml"), value: xml[key] ?? "")
         }
         attributes += foreign
-        return XLIFF.Extensions(namespaces: namespaces, attributes: attributes)
+        return OASIS.XLIFF.Extensions(namespaces: namespaces, attributes: attributes)
     }
 }

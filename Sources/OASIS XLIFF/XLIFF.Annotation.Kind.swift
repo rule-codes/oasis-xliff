@@ -1,4 +1,4 @@
-extension XLIFF.Annotation {
+extension OASIS.XLIFF.Annotation {
 
     public enum Kind: Sendable, Hashable {
 
@@ -12,7 +12,7 @@ extension XLIFF.Annotation {
     }
 }
 
-extension XLIFF.Annotation.Kind: RawRepresentable {
+extension OASIS.XLIFF.Annotation.Kind: RawRepresentable {
 
     public init(rawValue: String) {
         switch rawValue {
@@ -33,7 +33,7 @@ extension XLIFF.Annotation.Kind: RawRepresentable {
     }
 }
 
-extension XLIFF.Annotation.Kind: CustomStringConvertible {
+extension OASIS.XLIFF.Annotation.Kind: CustomStringConvertible {
 
     public var description: String { rawValue }
 }

@@ -1,9 +1,9 @@
-extension XLIFF {
+extension OASIS.XLIFF {
 
     enum Namespace {}
 }
 
-extension XLIFF.Namespace {
+extension OASIS.XLIFF.Namespace {
 
     static let core = "urn:oasis:names:tc:xliff:document:2.0"
 
@@ -28,7 +28,7 @@ extension XLIFF.Namespace {
     static let itsMapping = "urn:oasis:names:tc:xliff:itsm:2.1"
 }
 
-extension XLIFF.Namespace {
+extension OASIS.XLIFF.Namespace {
 
     static func moduleElements(at point: Point) -> [String: [String: Int?]] {
         switch point {

@@ -1,8 +1,8 @@
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct Annotation: Sendable, Hashable {
 
-        public var id: XLIFF.Identifier
+        public var id: OASIS.XLIFF.Identifier
 
         public var translate: Bool?
 
@@ -12,18 +12,18 @@ extension XLIFF {
 
         public var value: String?
 
-        public var extensions: XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions
 
-        public var content: [XLIFF.Inline]
+        public var content: [OASIS.XLIFF.Inline]
 
         public init(
-            id: XLIFF.Identifier,
+            id: OASIS.XLIFF.Identifier,
             translate: Bool? = nil,
             type: Kind? = nil,
             reference: String? = nil,
             value: String? = nil,
-            extensions: XLIFF.Extensions = XLIFF.Extensions(),
-            content: [XLIFF.Inline] = []
+            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
+            content: [OASIS.XLIFF.Inline] = []
         ) {
             self.id = id
             self.translate = translate

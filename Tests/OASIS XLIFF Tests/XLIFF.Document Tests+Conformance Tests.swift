@@ -3,7 +3,7 @@ import Testing
 
 extension `XLIFF.Document Tests` {
 
-    static let expected: [String: XLIFF.Error] = [
+    static let expected: [String: OASIS.XLIFF.Error] = [
         "bad_CommentWithValueAndRef.xlf": .invalidCommentAnnotation("4"),
         "bad_ConfusedIsolatedOnEc.xlf": .invalidIsolation("1"),
         "bad_CopyOfWithBadReference.xlf": .unknownReference("not1", attribute: "copyOf"),
@@ -127,7 +127,7 @@ extension `XLIFF.Document Tests` {
         "my": "myNS",
     ]
 
-    static let modulesBreakingCore: [String: XLIFF.Error] = [
+    static let modulesBreakingCore: [String: OASIS.XLIFF.Error] = [
         "Bad-slr_equivStorage-ec-not-isolated.xlf": .unmatchedStart("1", element: "sc")
     ]
 
@@ -146,8 +146,8 @@ extension `XLIFF.Document Tests`.Test.Integration {
         fixture: `XLIFF.Document Tests`.Fixture
     ) throws {
         let prefixes = `XLIFF.Document Tests`.registered
-        let document = try XLIFF.Document(parsing: fixture.bytes, prefixes: prefixes)
-        #expect(try XLIFF.Document(parsing: document.bytes, prefixes: prefixes) == document)
+        let document = try OASIS.XLIFF.Document(parsing: fixture.bytes, prefixes: prefixes)
+        #expect(try OASIS.XLIFF.Document(parsing: document.bytes, prefixes: prefixes) == document)
     }
 
     @Test(arguments: `XLIFF.Document Tests`.invalid)
@@ -156,10 +156,10 @@ extension `XLIFF.Document Tests`.Test.Integration {
     ) throws {
         let name = String(fixture.name.split(separator: "/").last ?? "")
         if `XLIFF.Document Tests`.accepted.contains(name) {
-            #expect(throws: Never.self) { try XLIFF.Document(parsing: fixture.bytes) }
+            #expect(throws: Never.self) { try OASIS.XLIFF.Document(parsing: fixture.bytes) }
         } else {
             let expected = try #require(`XLIFF.Document Tests`.expected[name])
-            #expect(throws: expected) { try XLIFF.Document(parsing: fixture.bytes) }
+            #expect(throws: expected) { try OASIS.XLIFF.Document(parsing: fixture.bytes) }
         }
     }
 
@@ -175,9 +175,9 @@ extension `XLIFF.Document Tests`.Test.Integration {
     ) {
         let name = String(fixture.name.split(separator: "/").last ?? "")
         if let expected = `XLIFF.Document Tests`.modulesBreakingCore[name] {
-            #expect(throws: expected) { try XLIFF.Document(parsing: fixture.bytes) }
+            #expect(throws: expected) { try OASIS.XLIFF.Document(parsing: fixture.bytes) }
         } else {
-            #expect(throws: Never.self) { try XLIFF.Document(parsing: fixture.bytes) }
+            #expect(throws: Never.self) { try OASIS.XLIFF.Document(parsing: fixture.bytes) }
         }
     }
 }

@@ -1,28 +1,28 @@
 import BCP_47
 import W3C_XML
 
-extension XLIFF.Document {
+extension OASIS.XLIFF.Document {
 
-    public func validate(prefixes: [String: String] = [:]) throws(XLIFF.Error) {
-        try XLIFF.Validator(document: self, prefixes: prefixes).validate()
+    public func validate(prefixes: [String: String] = [:]) throws(OASIS.XLIFF.Error) {
+        try OASIS.XLIFF.Validator(document: self, prefixes: prefixes).validate()
     }
 }
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     struct Validator {
 
-        let document: XLIFF.Document
+        let document: OASIS.XLIFF.Document
 
         let prefixes: [String: String]
     }
 }
 
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
-    func validate() throws(XLIFF.Error) {
+    func validate() throws(OASIS.XLIFF.Error) {
         guard !document.files.isEmpty else { throw .missingElement("file", in: "xliff") }
-        let scope = XLIFF.Scope().adding(document.extensions.namespaces)
+        let scope = OASIS.XLIFF.Scope().adding(document.extensions.namespaces)
         if let element = document.extensions.elements.first {
             throw .unexpectedElement(element.name.qualified, in: "xliff")
         }
@@ -31,7 +31,7 @@ extension XLIFF.Validator {
         if hasTarget, document.targetLanguage == nil {
             throw .missingTargetLanguage
         }
-        var files: Set<XLIFF.Identifier> = []
+        var files: Set<OASIS.XLIFF.Identifier> = []
         for file in document.files {
             try identifier(file.id, on: "file")
             guard files.insert(file.id).inserted else {
@@ -41,7 +41,7 @@ extension XLIFF.Validator {
         }
     }
 
-    func file(_ file: XLIFF.File, scope outer: XLIFF.Scope) throws(XLIFF.Error) {
+    func file(_ file: OASIS.XLIFF.File, scope outer: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) {
         let scope = outer.adding(file.extensions.namespaces)
         guard !file.nodes.isEmpty else { throw .missingElement("unit", in: "file") }
         if let skeleton = file.skeleton {
@@ -57,8 +57,8 @@ extension XLIFF.Validator {
         try attributes(file.extensions, on: "file", scope: scope, allowed: .any)
         try elements(file.extensions, at: .file, scope: scope)
         try notes(file.notes, scope: scope)
-        var groups: Set<XLIFF.Identifier> = []
-        var units: Set<XLIFF.Identifier> = []
+        var groups: Set<OASIS.XLIFF.Identifier> = []
+        var units: Set<OASIS.XLIFF.Identifier> = []
         try collect(file.nodes, groups: &groups, units: &units)
         let context = Context(
             scope: scope,
@@ -73,10 +73,10 @@ extension XLIFF.Validator {
     }
 
     func collect(
-        _ nodes: [XLIFF.Node],
-        groups: inout Set<XLIFF.Identifier>,
-        units: inout Set<XLIFF.Identifier>
-    ) throws(XLIFF.Error) {
+        _ nodes: [OASIS.XLIFF.Node],
+        groups: inout Set<OASIS.XLIFF.Identifier>,
+        units: inout Set<OASIS.XLIFF.Identifier>
+    ) throws(OASIS.XLIFF.Error) {
         for node in nodes {
             switch node {
             case .unit(let unit):
@@ -95,7 +95,7 @@ extension XLIFF.Validator {
         }
     }
 
-    func node(_ node: XLIFF.Node, context: Context) throws(XLIFF.Error) {
+    func node(_ node: OASIS.XLIFF.Node, context: Context) throws(OASIS.XLIFF.Error) {
         switch node {
         case .unit(let unit):
             try self.unit(unit, context: context)
@@ -117,15 +117,15 @@ extension XLIFF.Validator {
     }
 }
 
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
-    func identifier(_ id: XLIFF.Identifier, on element: String) throws(XLIFF.Error) {
+    func identifier(_ id: OASIS.XLIFF.Identifier, on element: String) throws(OASIS.XLIFF.Error) {
         guard id.isToken else { throw .invalidValue(id.value, attribute: "id", on: element) }
     }
 
-    func text(_ value: String?, in element: String) throws(XLIFF.Error) {
+    func text(_ value: String?, in element: String) throws(OASIS.XLIFF.Error) {
         guard let value else { return }
-        guard XLIFF.scalars(value).allSatisfy(W3C.XML.isChar) else {
+        guard OASIS.XLIFF.scalars(value).allSatisfy(W3C.XML.isChar) else {
             throw .invalidCharacter(in: element)
         }
     }
@@ -135,13 +135,13 @@ extension XLIFF.Validator {
         let prefix = value[..<colon]
         let rest = value[value.index(after: colon)...]
         guard !prefix.isEmpty, !rest.isEmpty,
-            !prefix.utf8.contains(where: XLIFF.isWhitespace),
-            !rest.utf8.contains(where: XLIFF.isWhitespace)
+            !prefix.utf8.contains(where: OASIS.XLIFF.isWhitespace),
+            !rest.utf8.contains(where: OASIS.XLIFF.isWhitespace)
         else { return nil }
         return (prefix, rest)
     }
 
-    func structuralType(_ type: String?, on element: String) throws(XLIFF.Error) {
+    func structuralType(_ type: String?, on element: String) throws(OASIS.XLIFF.Error) {
         guard let type else { return }
         guard let parts = qualified(type), parts.prefix != "xlf" else {
             throw .invalidValue(type, attribute: "type", on: element)
@@ -149,28 +149,28 @@ extension XLIFF.Validator {
     }
 
     func attributes(
-        _ extensions: XLIFF.Extensions,
+        _ extensions: OASIS.XLIFF.Extensions,
         on element: String,
-        scope outer: XLIFF.Scope,
+        scope outer: OASIS.XLIFF.Scope,
         allowed: Allowed
-    ) throws(XLIFF.Error) {
+    ) throws(OASIS.XLIFF.Error) {
         let scope = outer.adding(extensions.namespaces)
         for attribute in extensions.attributes {
             try text(attribute.value, in: element)
             let namespace = try scope.attribute(attribute.name)
             let permitted: Bool
             switch (allowed, namespace) {
-            case (_, nil), (_, XLIFF.Namespace.core?):
+            case (_, nil), (_, OASIS.XLIFF.Namespace.core?):
                 permitted = false
 
             case (.any, _):
                 permitted = true
 
             case (.annotation, let uri?):
-                permitted = uri != XLIFF.Namespace.xml
+                permitted = uri != OASIS.XLIFF.Namespace.xml
 
             case (.code, let uri?):
-                permitted = XLIFF.Namespace.codeAttributes.contains(uri)
+                permitted = OASIS.XLIFF.Namespace.codeAttributes.contains(uri)
 
             case (.none, _):
                 permitted = false
@@ -182,11 +182,11 @@ extension XLIFF.Validator {
     }
 
     func elements(
-        _ extensions: XLIFF.Extensions,
-        at point: XLIFF.Namespace.Point,
-        scope: XLIFF.Scope
-    ) throws(XLIFF.Error) {
-        let modules = XLIFF.Namespace.moduleElements(at: point)
+        _ extensions: OASIS.XLIFF.Extensions,
+        at point: OASIS.XLIFF.Namespace.Point,
+        scope: OASIS.XLIFF.Scope
+    ) throws(OASIS.XLIFF.Error) {
+        let modules = OASIS.XLIFF.Namespace.moduleElements(at: point)
         let name =
             switch point {
             case .file: "file"
@@ -197,7 +197,7 @@ extension XLIFF.Validator {
         var identifiers: Set<String> = []
         for element in extensions.elements {
             let elementScope = scope.adding(element.namespaces)
-            guard let namespace = try elementScope.element(element.name), namespace != XLIFF.Namespace.core else {
+            guard let namespace = try elementScope.element(element.name), namespace != OASIS.XLIFF.Namespace.core else {
                 throw .unexpectedElement(element.name.qualified, in: name)
             }
             if let allowed = modules[namespace] {
@@ -215,13 +215,13 @@ extension XLIFF.Validator {
         }
     }
 
-    func extensionIdentifiers(_ element: W3C.XML.Element, into identifiers: inout Set<String>) throws(XLIFF.Error) {
+    func extensionIdentifiers(_ element: W3C.XML.Element, into identifiers: inout Set<String>) throws(OASIS.XLIFF.Error) {
         for attribute in element.attributes
         where (attribute.name.prefix == nil && attribute.name.local == "id")
             || (attribute.name.prefix == "xml" && attribute.name.local == "id")
         {
             guard identifiers.insert(attribute.value).inserted else {
-                throw .duplicateIdentifier(XLIFF.Identifier(attribute.value), element: element.name.qualified)
+                throw .duplicateIdentifier(OASIS.XLIFF.Identifier(attribute.value), element: element.name.qualified)
             }
         }
         for child in element.children {
@@ -229,8 +229,8 @@ extension XLIFF.Validator {
         }
     }
 
-    func notes(_ notes: [XLIFF.Note], scope: XLIFF.Scope) throws(XLIFF.Error) {
-        var identifiers: Set<XLIFF.Identifier> = []
+    func notes(_ notes: [OASIS.XLIFF.Note], scope: OASIS.XLIFF.Scope) throws(OASIS.XLIFF.Error) {
+        var identifiers: Set<OASIS.XLIFF.Identifier> = []
         for note in notes {
             try text(note.text, in: "note")
             try text(note.category, in: "note")

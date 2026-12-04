@@ -1,17 +1,17 @@
 import BCP_47
 
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
     struct Context {
 
-        var scope: XLIFF.Scope
+        var scope: OASIS.XLIFF.Scope
 
         var language: BCP47.Tag?
 
-        var file: XLIFF.Identifier
+        var file: OASIS.XLIFF.Identifier
 
-        var groups: [XLIFF.Identifier]
+        var groups: [OASIS.XLIFF.Identifier]
 
-        var units: Set<XLIFF.Identifier>
+        var units: Set<OASIS.XLIFF.Identifier>
     }
 }

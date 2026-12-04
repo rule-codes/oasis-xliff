@@ -1,30 +1,30 @@
-extension XLIFF.Unit {
+extension OASIS.XLIFF.Unit {
 
     public enum Part: Sendable, Hashable {
 
-        case segment(XLIFF.Segment)
+        case segment(OASIS.XLIFF.Segment)
 
-        case ignorable(XLIFF.Ignorable)
+        case ignorable(OASIS.XLIFF.Ignorable)
     }
 }
 
-extension XLIFF.Unit.Part {
+extension OASIS.XLIFF.Unit.Part {
 
-    public var id: XLIFF.Identifier? {
+    public var id: OASIS.XLIFF.Identifier? {
         switch self {
         case .segment(let segment): segment.id
         case .ignorable(let ignorable): ignorable.id
         }
     }
 
-    public var source: XLIFF.Source {
+    public var source: OASIS.XLIFF.Source {
         switch self {
         case .segment(let segment): segment.source
         case .ignorable(let ignorable): ignorable.source
         }
     }
 
-    public var target: XLIFF.Target? {
+    public var target: OASIS.XLIFF.Target? {
         switch self {
         case .segment(let segment): segment.target
         case .ignorable(let ignorable): ignorable.target

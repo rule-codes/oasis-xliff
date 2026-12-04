@@ -1,8 +1,8 @@
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct Note: Sendable, Hashable {
 
-        public var id: XLIFF.Identifier?
+        public var id: OASIS.XLIFF.Identifier?
 
         public var subject: Subject?
 
@@ -10,17 +10,17 @@ extension XLIFF {
 
         public var priority: UInt?
 
-        public var extensions: XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions
 
         public var text: String
 
         public init(
             _ text: String,
-            id: XLIFF.Identifier? = nil,
+            id: OASIS.XLIFF.Identifier? = nil,
             subject: Subject? = nil,
             category: String? = nil,
             priority: UInt? = nil,
-            extensions: XLIFF.Extensions = XLIFF.Extensions()
+            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions()
         ) {
             self.text = text
             self.id = id

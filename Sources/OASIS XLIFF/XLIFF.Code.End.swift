@@ -1,10 +1,10 @@
-extension XLIFF.Code {
+extension OASIS.XLIFF.Code {
 
     public struct End: Sendable, Hashable {
 
-        public var id: XLIFF.Identifier?
+        public var id: OASIS.XLIFF.Identifier?
 
-        public var startReference: XLIFF.Identifier?
+        public var startReference: OASIS.XLIFF.Identifier?
 
         public var isolated: Bool?
 
@@ -16,41 +16,41 @@ extension XLIFF.Code {
 
         public var canReorder: Reorder?
 
-        public var copyOf: XLIFF.Identifier?
+        public var copyOf: OASIS.XLIFF.Identifier?
 
         public var display: String?
 
         public var equivalent: String?
 
-        public var data: XLIFF.Identifier?
+        public var data: OASIS.XLIFF.Identifier?
 
-        public var subFlows: [XLIFF.Identifier]?
+        public var subFlows: [OASIS.XLIFF.Identifier]?
 
         public var type: Kind?
 
         public var subType: String?
 
-        public var direction: XLIFF.Direction?
+        public var direction: OASIS.XLIFF.Direction?
 
-        public var extensions: XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions
 
         public init(
-            id: XLIFF.Identifier? = nil,
-            startReference: XLIFF.Identifier? = nil,
+            id: OASIS.XLIFF.Identifier? = nil,
+            startReference: OASIS.XLIFF.Identifier? = nil,
             isolated: Bool? = nil,
             canCopy: Bool? = nil,
             canDelete: Bool? = nil,
             canOverlap: Bool? = nil,
             canReorder: Reorder? = nil,
-            copyOf: XLIFF.Identifier? = nil,
+            copyOf: OASIS.XLIFF.Identifier? = nil,
             display: String? = nil,
             equivalent: String? = nil,
-            data: XLIFF.Identifier? = nil,
-            subFlows: [XLIFF.Identifier]? = nil,
+            data: OASIS.XLIFF.Identifier? = nil,
+            subFlows: [OASIS.XLIFF.Identifier]? = nil,
             type: Kind? = nil,
             subType: String? = nil,
-            direction: XLIFF.Direction? = nil,
-            extensions: XLIFF.Extensions = XLIFF.Extensions()
+            direction: OASIS.XLIFF.Direction? = nil,
+            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions()
         ) {
             self.id = id
             self.startReference = startReference

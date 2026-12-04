@@ -1,6 +1,6 @@
 public import W3C_XML
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public enum Error: Swift::Error, Sendable, Equatable {
 
@@ -24,7 +24,7 @@ extension XLIFF {
 
         case invalidCharacter(in: String)
 
-        case duplicateIdentifier(XLIFF.Identifier, element: String)
+        case duplicateIdentifier(OASIS.XLIFF.Identifier, element: String)
 
         case missingTargetLanguage
 
@@ -32,39 +32,39 @@ extension XLIFF {
 
         case invalidSkeleton
 
-        case unknownReference(XLIFF.Identifier, attribute: String)
+        case unknownReference(OASIS.XLIFF.Identifier, attribute: String)
 
         case unpairedAttribute(String, on: String)
 
-        case unmatchedStart(XLIFF.Identifier, element: String)
+        case unmatchedStart(OASIS.XLIFF.Identifier, element: String)
 
-        case unmatchedEnd(XLIFF.Identifier, element: String)
+        case unmatchedEnd(OASIS.XLIFF.Identifier, element: String)
 
-        case invalidIsolation(XLIFF.Identifier)
+        case invalidIsolation(OASIS.XLIFF.Identifier)
 
-        case mismatchedHint(String, code: XLIFF.Identifier)
+        case mismatchedHint(String, code: OASIS.XLIFF.Identifier)
 
-        case invalidHints(XLIFF.Identifier)
+        case invalidHints(OASIS.XLIFF.Identifier)
 
-        case nonReorderableSequence(XLIFF.Identifier)
+        case nonReorderableSequence(OASIS.XLIFF.Identifier)
 
-        case missingNonRemovableCode(XLIFF.Identifier)
+        case missingNonRemovableCode(OASIS.XLIFF.Identifier)
 
-        case notCopyable(XLIFF.Identifier)
+        case notCopyable(OASIS.XLIFF.Identifier)
 
-        case copiedCodeWithData(XLIFF.Identifier)
+        case copiedCodeWithData(OASIS.XLIFF.Identifier)
 
-        case invalidOrder(UInt, unit: XLIFF.Identifier)
+        case invalidOrder(UInt, unit: OASIS.XLIFF.Identifier)
 
-        case stateWithoutTarget(XLIFF.State)
+        case stateWithoutTarget(OASIS.XLIFF.State)
 
         case subStateWithoutState
 
-        case subTypeWithoutType(XLIFF.Identifier)
+        case subTypeWithoutType(OASIS.XLIFF.Identifier)
 
-        case typeMismatch(XLIFF.Identifier)
+        case typeMismatch(OASIS.XLIFF.Identifier)
 
-        case invalidCommentAnnotation(XLIFF.Identifier)
+        case invalidCommentAnnotation(OASIS.XLIFF.Identifier)
 
         case invalidFragment(String)
     }

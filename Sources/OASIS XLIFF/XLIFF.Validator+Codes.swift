@@ -1,11 +1,11 @@
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
-    func pairing(_ content: [XLIFF.Inline]) throws(XLIFF.Error) {
-        var open: [XLIFF.Identifier: XLIFF.Code.Start] = [:]
-        var isolated: Set<XLIFF.Identifier> = []
-        var markers: Set<XLIFF.Identifier> = []
-        var startOrder: [XLIFF.Identifier] = []
-        var markerOrder: [XLIFF.Identifier] = []
+    func pairing(_ content: [OASIS.XLIFF.Inline]) throws(OASIS.XLIFF.Error) {
+        var open: [OASIS.XLIFF.Identifier: OASIS.XLIFF.Code.Start] = [:]
+        var isolated: Set<OASIS.XLIFF.Identifier> = []
+        var markers: Set<OASIS.XLIFF.Identifier> = []
+        var startOrder: [OASIS.XLIFF.Identifier] = []
+        var markerOrder: [OASIS.XLIFF.Identifier] = []
         for item in content {
             switch item {
             case .start(let code):
@@ -54,7 +54,7 @@ extension XLIFF.Validator {
         }
     }
 
-    func agree(_ start: XLIFF.Code.Start, _ end: XLIFF.Code.End, _ id: XLIFF.Identifier) throws(XLIFF.Error) {
+    func agree(_ start: OASIS.XLIFF.Code.Start, _ end: OASIS.XLIFF.Code.End, _ id: OASIS.XLIFF.Identifier) throws(OASIS.XLIFF.Error) {
         guard (start.canCopy ?? true) == (end.canCopy ?? true) else {
             throw .mismatchedHint("canCopy", code: id)
         }
@@ -64,14 +64,14 @@ extension XLIFF.Validator {
         guard (start.canOverlap ?? true) == (end.canOverlap ?? true) else {
             throw .mismatchedHint("canOverlap", code: id)
         }
-        let expected: XLIFF.Code.Reorder = start.canReorder == .firstNo ? .no : start.canReorder ?? .yes
+        let expected: OASIS.XLIFF.Code.Reorder = start.canReorder == .firstNo ? .no : start.canReorder ?? .yes
         guard (end.canReorder ?? .yes) == expected else {
             throw .mismatchedHint("canReorder", code: id)
         }
     }
 
-    func identifiers(_ unit: XLIFF.Unit) throws(XLIFF.Error) {
-        var sources: [XLIFF.Identifier: Int] = [:]
+    func identifiers(_ unit: OASIS.XLIFF.Unit) throws(OASIS.XLIFF.Error) {
+        var sources: [OASIS.XLIFF.Identifier: Int] = [:]
         for part in unit.parts {
             if let id = part.id {
                 sources[id, default: 0] += 1
@@ -88,7 +88,7 @@ extension XLIFF.Validator {
                 }
             }
         }
-        var targets: [XLIFF.Identifier: Int] = [:]
+        var targets: [OASIS.XLIFF.Identifier: Int] = [:]
         for part in unit.parts {
             for item in Self.flattened(part.target?.content ?? []) {
                 if let (id, _) = Self.identity(item) {
@@ -110,15 +110,15 @@ extension XLIFF.Validator {
         }
     }
 
-    func references(_ unit: XLIFF.Unit, data: Set<XLIFF.Identifier>, context: Context) throws(XLIFF.Error) {
+    func references(_ unit: OASIS.XLIFF.Unit, data: Set<OASIS.XLIFF.Identifier>, context: Context) throws(OASIS.XLIFF.Error) {
         let all = unit.parts.flatMap { part in
             Self.flattened(part.source.content) + Self.flattened(part.target?.content ?? [])
         }
-        func reference(_ id: XLIFF.Identifier?, _ attribute: String) throws(XLIFF.Error) {
+        func reference(_ id: OASIS.XLIFF.Identifier?, _ attribute: String) throws(OASIS.XLIFF.Error) {
             guard let id else { return }
             guard data.contains(id) else { throw .unknownReference(id, attribute: attribute) }
         }
-        func flows(_ ids: [XLIFF.Identifier]?, _ attribute: String, on element: String) throws(XLIFF.Error) {
+        func flows(_ ids: [OASIS.XLIFF.Identifier]?, _ attribute: String, on element: String) throws(OASIS.XLIFF.Error) {
             guard let ids else { return }
             for id in ids {
                 guard id.isToken else { throw .invalidValue(id.value, attribute: attribute, on: element) }
@@ -156,7 +156,7 @@ extension XLIFF.Validator {
         }
     }
 
-    func copy(_ base: XLIFF.Identifier?, in all: [XLIFF.Inline]) throws(XLIFF.Error) {
+    func copy(_ base: OASIS.XLIFF.Identifier?, in all: [OASIS.XLIFF.Inline]) throws(OASIS.XLIFF.Error) {
         guard let base else { return }
         try identifier(base, on: "copyOf")
         var found = false
@@ -191,7 +191,7 @@ extension XLIFF.Validator {
         guard !hasData else { throw .notCopyable(base) }
     }
 
-    func order(_ unit: XLIFF.Unit) throws(XLIFF.Error) {
+    func order(_ unit: OASIS.XLIFF.Unit) throws(OASIS.XLIFF.Error) {
         var taken: Set<UInt> = []
         for (index, part) in unit.parts.enumerated() {
             let position = part.target?.order ?? UInt(index + 1)
@@ -202,7 +202,7 @@ extension XLIFF.Validator {
     }
 }
 
-extension XLIFF.Unit.Part {
+extension OASIS.XLIFF.Unit.Part {
 
     var element: String {
         switch self {

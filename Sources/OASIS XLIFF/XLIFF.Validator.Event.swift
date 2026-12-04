@@ -1,11 +1,11 @@
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
     struct Event: Equatable {
 
         let key: String
 
-        let id: XLIFF.Identifier
+        let id: OASIS.XLIFF.Identifier
 
-        let reorder: XLIFF.Code.Reorder
+        let reorder: OASIS.XLIFF.Code.Reorder
     }
 }

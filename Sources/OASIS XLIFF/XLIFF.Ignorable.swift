@@ -1,22 +1,22 @@
 public import W3C_XML
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct Ignorable: Sendable, Hashable {
 
-        public var id: XLIFF.Identifier?
+        public var id: OASIS.XLIFF.Identifier?
 
         public var namespaces: [W3C.XML.Namespace]
 
-        public var source: XLIFF.Source
+        public var source: OASIS.XLIFF.Source
 
-        public var target: XLIFF.Target?
+        public var target: OASIS.XLIFF.Target?
 
         public init(
-            id: XLIFF.Identifier? = nil,
+            id: OASIS.XLIFF.Identifier? = nil,
             namespaces: [W3C.XML.Namespace] = [],
-            source: XLIFF.Source,
-            target: XLIFF.Target? = nil
+            source: OASIS.XLIFF.Source,
+            target: OASIS.XLIFF.Target? = nil
         ) {
             self.id = id
             self.namespaces = namespaces

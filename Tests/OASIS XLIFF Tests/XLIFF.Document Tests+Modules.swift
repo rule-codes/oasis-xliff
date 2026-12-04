@@ -339,7 +339,7 @@ extension `XLIFF.Document Tests` {
                   <notes>
                   <note category="reconstruction hints" fs:fs="i" id="myNote01" priority="1"
                      xmrk:any="notBound">Any notes in the category of reconstruction hints are only supplied as hints for reconstruction and MUST NOT be included in the translated output. But it is okay to include the hints in the HTML preview.</note>
-                  <note category="reconstruction hints" fs:fs="i" id="myNote02" priority="2">The skeleton contains ALL the element and attribute hierarchy required to reconstruct the translated document from this XLIFF.</note>
+                  <note category="reconstruction hints" fs:fs="i" id="myNote02" priority="2">The skeleton contains ALL the element and attribute hierarchy required to reconstruct the translated document from this OASIS.XLIFF.</note>
                      <note id="n3" fs:fs="paragraph"><!-- 5.3.5.1 fs violation, paragraph not a valid value-->This note has an @fs that is not in the table of attribute values in the spec</note>
                      <note id="n4" fs:subFs="noFS">This note has a subFS but no fs.</note><!-- 5.3.5.2 subFs
              voiolation, If the attribute subFs is used, the attribute fs MUST be specified as well.
@@ -386,7 +386,7 @@ extension `XLIFF.Document Tests` {
                   <notes>
                   <note category="reconstruction hints" fs:fs="i" id="myNote01" priority="1"
                      xmrk:any="notBound">Any notes in the category of reconstruction hints are only supplied as hints for reconstruction and MUST NOT be included in the translated output. But it is okay to include the hints in the HTML preview.</note>
-                  <note category="reconstruction hints" fs:fs="i" id="myNote02" priority="2">The skeleton contains ALL the element and attribute hierarchy required to reconstruct the translated document from this XLIFF.</note>
+                  <note category="reconstruction hints" fs:fs="i" id="myNote02" priority="2">The skeleton contains ALL the element and attribute hierarchy required to reconstruct the translated document from this OASIS.XLIFF.</note>
                      <note id="n3" fs:fs="paragraph"><!-- 5.3.5.1 fs violation, paragraph not a valid value-->This note has an @fs that is not in the table of attribute values in the spec</note>
                      <note id="n4" fs:subFs="noFS">This note has a subFS but no fs.</note><!-- 5.3.5.2 subFs
              voiolation, If the attribute subFs is used, the attribute fs MUST be specified as well.

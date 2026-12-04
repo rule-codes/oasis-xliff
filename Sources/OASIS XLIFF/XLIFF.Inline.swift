@@ -1,33 +1,33 @@
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public indirect enum Inline: Sendable, Hashable {
 
         case text(String)
 
-        case codePoint(XLIFF.CodePoint)
+        case codePoint(OASIS.XLIFF.CodePoint)
 
-        case standalone(XLIFF.Code.Standalone)
+        case standalone(OASIS.XLIFF.Code.Standalone)
 
-        case spanning(XLIFF.Code.Spanning)
+        case spanning(OASIS.XLIFF.Code.Spanning)
 
-        case start(XLIFF.Code.Start)
+        case start(OASIS.XLIFF.Code.Start)
 
-        case end(XLIFF.Code.End)
+        case end(OASIS.XLIFF.Code.End)
 
-        case annotation(XLIFF.Annotation)
+        case annotation(OASIS.XLIFF.Annotation)
 
-        case annotationStart(XLIFF.Annotation.Start)
+        case annotationStart(OASIS.XLIFF.Annotation.Start)
 
-        case annotationEnd(XLIFF.Annotation.End)
+        case annotationEnd(OASIS.XLIFF.Annotation.End)
     }
 }
 
-extension XLIFF.Inline {
+extension OASIS.XLIFF.Inline {
 
-    public static func content(_ text: String) -> [XLIFF.Inline] {
-        var result: [XLIFF.Inline] = []
+    public static func content(_ text: String) -> [OASIS.XLIFF.Inline] {
+        var result: [OASIS.XLIFF.Inline] = []
         var run = ""
-        for scalar in XLIFF.scalars(text) {
+        for scalar in OASIS.XLIFF.scalars(text) {
             if W3C.XML.isChar(scalar) {
                 run.unicodeScalars.append(scalar)
             } else {
@@ -35,7 +35,7 @@ extension XLIFF.Inline {
                     result.append(.text(run))
                     run = ""
                 }
-                result.append(.codePoint(XLIFF.CodePoint(scalar.value)))
+                result.append(.codePoint(OASIS.XLIFF.CodePoint(scalar.value)))
             }
         }
         if !run.isEmpty {
@@ -45,7 +45,7 @@ extension XLIFF.Inline {
     }
 }
 
-extension [XLIFF.Inline] {
+extension [OASIS.XLIFF.Inline] {
 
     var plainText: String {
         var result = ""

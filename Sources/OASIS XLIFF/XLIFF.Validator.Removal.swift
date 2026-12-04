@@ -1,9 +1,9 @@
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
     struct Removal: Hashable {
 
         let element: String
 
-        let id: XLIFF.Identifier
+        let id: OASIS.XLIFF.Identifier
     }
 }

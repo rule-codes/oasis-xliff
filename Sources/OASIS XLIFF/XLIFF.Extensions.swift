@@ -1,6 +1,6 @@
 public import W3C_XML
 
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct Extensions: Sendable, Hashable {
 

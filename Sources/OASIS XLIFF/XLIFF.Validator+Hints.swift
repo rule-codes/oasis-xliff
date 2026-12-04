@@ -1,6 +1,6 @@
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
-    static func events(_ content: [XLIFF.Inline]) -> [Event] {
+    static func events(_ content: [OASIS.XLIFF.Inline]) -> [Event] {
         var result: [Event] = []
         for item in content {
             switch item {
@@ -53,9 +53,9 @@ extension XLIFF.Validator {
         return result
     }
 
-    func hints(_ unit: XLIFF.Unit) throws(XLIFF.Error) {
+    func hints(_ unit: OASIS.XLIFF.Unit) throws(OASIS.XLIFF.Error) {
         for side in [unit.parts.map(\.source.content), unit.parts.compactMap(\.target?.content)] {
-            var previous: XLIFF.Code.Reorder?
+            var previous: OASIS.XLIFF.Code.Reorder?
             for event in Self.events(side.flatMap { $0 }) {
                 if event.reorder == .no, previous == nil || previous == .yes {
                     throw .nonReorderableSequence(event.id)
@@ -81,7 +81,7 @@ extension XLIFF.Validator {
         }
     }
 
-    static func removal(_ item: XLIFF.Inline) -> Removal? {
+    static func removal(_ item: OASIS.XLIFF.Inline) -> Removal? {
         switch item {
         case .standalone(let code): Removal(element: "ph", id: code.id)
         case .spanning(let code): Removal(element: "pc", id: code.id)
@@ -91,7 +91,7 @@ extension XLIFF.Validator {
         }
     }
 
-    static func canDelete(_ item: XLIFF.Inline) -> Bool? {
+    static func canDelete(_ item: OASIS.XLIFF.Inline) -> Bool? {
         switch item {
         case .standalone(let code): code.canDelete
         case .spanning(let code): code.canDelete

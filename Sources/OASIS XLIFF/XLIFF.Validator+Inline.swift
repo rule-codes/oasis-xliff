@@ -1,13 +1,13 @@
 import W3C_XML
 
-extension XLIFF.Validator {
+extension OASIS.XLIFF.Validator {
 
     func inline(
-        _ content: [XLIFF.Inline],
-        scope: XLIFF.Scope,
-        unit: XLIFF.Unit,
+        _ content: [OASIS.XLIFF.Inline],
+        scope: OASIS.XLIFF.Scope,
+        unit: OASIS.XLIFF.Unit,
         context: Context
-    ) throws(XLIFF.Error) {
+    ) throws(OASIS.XLIFF.Error) {
         for item in content {
             switch item {
             case .text:
@@ -130,24 +130,24 @@ extension XLIFF.Validator {
         }
     }
 
-    func paired(_ first: Bool, _ second: Bool, _ firstName: String, _ secondName: String) throws(XLIFF.Error) {
+    func paired(_ first: Bool, _ second: Bool, _ firstName: String, _ secondName: String) throws(OASIS.XLIFF.Error) {
         guard first == second else {
             throw .unpairedAttribute(first ? firstName : secondName, on: "pc")
         }
     }
 
     func code(
-        _ id: XLIFF.Identifier?,
+        _ id: OASIS.XLIFF.Identifier?,
         element: String,
-        extensions: XLIFF.Extensions,
-        scope: XLIFF.Scope,
+        extensions: OASIS.XLIFF.Extensions,
+        scope: OASIS.XLIFF.Scope,
         canCopy: Bool?,
         canDelete: Bool?,
-        canReorder: XLIFF.Code.Reorder?,
-        type: XLIFF.Code.Kind?,
+        canReorder: OASIS.XLIFF.Code.Reorder?,
+        type: OASIS.XLIFF.Code.Kind?,
         subType: String?,
         copied: Bool
-    ) throws(XLIFF.Error) {
+    ) throws(OASIS.XLIFF.Error) {
         if let id {
             try identifier(id, on: element)
         }
@@ -183,16 +183,16 @@ extension XLIFF.Validator {
     }
 
     func annotation(
-        _ id: XLIFF.Identifier,
+        _ id: OASIS.XLIFF.Identifier,
         element: String,
-        type: XLIFF.Annotation.Kind?,
+        type: OASIS.XLIFF.Annotation.Kind?,
         reference: String?,
         value: String?,
-        extensions: XLIFF.Extensions,
-        scope: XLIFF.Scope,
-        unit: XLIFF.Unit,
+        extensions: OASIS.XLIFF.Extensions,
+        scope: OASIS.XLIFF.Scope,
+        unit: OASIS.XLIFF.Unit,
         context: Context
-    ) throws(XLIFF.Error) {
+    ) throws(OASIS.XLIFF.Error) {
         try identifier(id, on: element)
         try attributes(extensions, on: element, scope: scope, allowed: .annotation)
         if let child = extensions.elements.first {
@@ -208,11 +208,11 @@ extension XLIFF.Validator {
                 throw .unexpectedAttribute("ref", on: element)
             }
         }
-        var fragment: XLIFF.Fragment?
+        var fragment: OASIS.XLIFF.Fragment?
         if let reference, reference.hasPrefix("#") {
-            let parsed = try XLIFF.Fragment(parsing: reference)
+            let parsed = try OASIS.XLIFF.Fragment(parsing: reference)
             if let prefix = parsed.selectors.last?.prefix, prefix.count > 1,
-                !XLIFF.Namespace.fragmentPrefixes.contains(prefix), prefixes[prefix] == nil
+                !OASIS.XLIFF.Namespace.fragmentPrefixes.contains(prefix), prefixes[prefix] == nil
             {
                 throw .invalidFragment(reference)
             }

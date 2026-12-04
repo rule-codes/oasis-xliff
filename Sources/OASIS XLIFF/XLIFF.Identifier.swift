@@ -1,4 +1,4 @@
-extension XLIFF {
+extension OASIS.XLIFF {
 
     public struct Identifier: Sendable, Hashable {
 
@@ -10,21 +10,21 @@ extension XLIFF {
     }
 }
 
-extension XLIFF.Identifier: ExpressibleByStringLiteral {
+extension OASIS.XLIFF.Identifier: ExpressibleByStringLiteral {
 
     public init(stringLiteral value: String) {
         self.init(value)
     }
 }
 
-extension XLIFF.Identifier: CustomStringConvertible {
+extension OASIS.XLIFF.Identifier: CustomStringConvertible {
 
     public var description: String { value }
 }
 
-extension XLIFF.Identifier {
+extension OASIS.XLIFF.Identifier {
 
     var isToken: Bool {
-        !value.isEmpty && XLIFF.scalars(value).allSatisfy(W3C.XML.isNameChar)
+        !value.isEmpty && OASIS.XLIFF.scalars(value).allSatisfy(W3C.XML.isNameChar)
     }
 }

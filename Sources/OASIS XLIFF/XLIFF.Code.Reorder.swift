@@ -1,4 +1,4 @@
-extension XLIFF.Code {
+extension OASIS.XLIFF.Code {
 
     public enum Reorder: String, Sendable, Hashable, CaseIterable {
 
@@ -10,7 +10,7 @@ extension XLIFF.Code {
     }
 }
 
-extension XLIFF.Code.Reorder: CustomStringConvertible {
+extension OASIS.XLIFF.Code.Reorder: CustomStringConvertible {
 
     public var description: String { rawValue }
 }
