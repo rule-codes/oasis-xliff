@@ -1,4 +1,4 @@
-import BCP_47
+import IETF_BCP_47
 
 extension OASIS.XLIFF.Validator {
 
@@ -6,7 +6,7 @@ extension OASIS.XLIFF.Validator {
 
         var scope: OASIS.XLIFF.Scope
 
-        var language: BCP47.Tag?
+        var language: IETF.BCP.`47`.Tag?
 
         var file: OASIS.XLIFF.Identifier
 

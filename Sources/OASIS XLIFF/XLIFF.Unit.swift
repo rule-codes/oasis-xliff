@@ -1,4 +1,4 @@
-public import BCP_47
+public import IETF_BCP_47
 
 extension OASIS.XLIFF {
 
@@ -18,7 +18,7 @@ extension OASIS.XLIFF {
 
         public var space: OASIS.XLIFF.Space?
 
-        public var language: BCP47.Tag?
+        public var language: IETF.BCP.`47`.Tag?
 
         public var type: String?
 
@@ -38,7 +38,7 @@ extension OASIS.XLIFF {
             sourceDirection: OASIS.XLIFF.Direction? = nil,
             targetDirection: OASIS.XLIFF.Direction? = nil,
             space: OASIS.XLIFF.Space? = nil,
-            language: BCP47.Tag? = nil,
+            language: IETF.BCP.`47`.Tag? = nil,
             type: String? = nil,
             extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
             notes: [OASIS.XLIFF.Note] = [],

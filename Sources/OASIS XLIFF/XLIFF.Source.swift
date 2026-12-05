@@ -1,11 +1,11 @@
-public import BCP_47
+public import IETF_BCP_47
 public import W3C_XML
 
 extension OASIS.XLIFF {
 
     public struct Source: Sendable, Hashable {
 
-        public var language: BCP47.Tag?
+        public var language: IETF.BCP.`47`.Tag?
 
         public var space: OASIS.XLIFF.Space?
 
@@ -14,7 +14,7 @@ extension OASIS.XLIFF {
         public var content: [OASIS.XLIFF.Inline]
 
         public init(
-            language: BCP47.Tag? = nil,
+            language: IETF.BCP.`47`.Tag? = nil,
             space: OASIS.XLIFF.Space? = nil,
             namespaces: [W3C.XML.Namespace] = [],
             content: [OASIS.XLIFF.Inline] = []

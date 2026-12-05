@@ -1,4 +1,4 @@
-import BCP_47
+import IETF_BCP_47
 import W3C_XML
 
 extension OASIS.XLIFF.Document {
@@ -250,7 +250,7 @@ extension OASIS.XLIFF.Validator {
         }
     }
 
-    func matches(_ lhs: BCP47.Tag, _ rhs: BCP47.Tag) -> Bool {
+    func matches(_ lhs: IETF.BCP.`47`.Tag, _ rhs: IETF.BCP.`47`.Tag) -> Bool {
         lhs.value.lowercased() == rhs.value.lowercased()
     }
 }

@@ -1,4 +1,4 @@
-public import BCP_47
+public import IETF_BCP_47
 public import W3C_XML
 
 extension OASIS.XLIFF {
@@ -7,13 +7,13 @@ extension OASIS.XLIFF {
 
         public var version: OASIS.XLIFF.Version
 
-        public var sourceLanguage: BCP47.Tag
+        public var sourceLanguage: IETF.BCP.`47`.Tag
 
-        public var targetLanguage: BCP47.Tag?
+        public var targetLanguage: IETF.BCP.`47`.Tag?
 
         public var space: OASIS.XLIFF.Space?
 
-        public var language: BCP47.Tag?
+        public var language: IETF.BCP.`47`.Tag?
 
         public var extensions: OASIS.XLIFF.Extensions
 
@@ -25,10 +25,10 @@ extension OASIS.XLIFF {
 
         public init(
             version: OASIS.XLIFF.Version = .v2_1,
-            sourceLanguage: BCP47.Tag,
-            targetLanguage: BCP47.Tag? = nil,
+            sourceLanguage: IETF.BCP.`47`.Tag,
+            targetLanguage: IETF.BCP.`47`.Tag? = nil,
             space: OASIS.XLIFF.Space? = nil,
-            language: BCP47.Tag? = nil,
+            language: IETF.BCP.`47`.Tag? = nil,
             extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
             files: [OASIS.XLIFF.File],
             prologue: [W3C.XML.Content] = [],
@@ -50,8 +50,8 @@ extension OASIS.XLIFF {
 extension OASIS.XLIFF.Document {
 
     public init(
-        source: BCP47.Tag,
-        target: BCP47.Tag,
+        source: IETF.BCP.`47`.Tag,
+        target: IETF.BCP.`47`.Tag,
         file: OASIS.XLIFF.Identifier = "f1",
         units: [OASIS.XLIFF.Unit]
     ) throws(OASIS.XLIFF.Error) {

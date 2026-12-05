@@ -24,8 +24,8 @@ let package = Package(
             name: "OASIS XLIFF",
             dependencies: [
                 .product(name: "W3C XML", package: "w3c-xml"),
-                .product(name: "BCP 47", package: "ietf-bcp-47"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
         .testTarget(

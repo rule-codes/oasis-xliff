@@ -1,4 +1,4 @@
-import BCP_47
+import IETF_BCP_47
 import W3C_XML
 
 extension OASIS.XLIFF.Validator {
@@ -53,7 +53,7 @@ extension OASIS.XLIFF.Validator {
         _ part: OASIS.XLIFF.Unit.Part,
         unit: OASIS.XLIFF.Unit,
         scope outer: OASIS.XLIFF.Scope,
-        language: BCP47.Tag?,
+        language: IETF.BCP.`47`.Tag?,
         context: Context
     ) throws(OASIS.XLIFF.Error) {
         let element: String

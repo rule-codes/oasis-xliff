@@ -1,5 +1,5 @@
-import BCP_47
-import RFC_3987
+import IETF_BCP_47
+import IETF_RFC_3987
 import W3C_XML
 
 extension OASIS.XLIFF.Reader {
@@ -100,10 +100,10 @@ extension OASIS.XLIFF.Reader.Attributes {
         return result
     }
 
-    mutating func language(_ value: String?, attribute name: String) throws(OASIS.XLIFF.Error) -> BCP47.Tag? {
+    mutating func language(_ value: String?, attribute name: String) throws(OASIS.XLIFF.Error) -> IETF.BCP.`47`.Tag? {
         guard let value else { return nil }
         do {
-            return try BCP47.Tag(value)
+            return try IETF.BCP.`47`.Tag(value)
         } catch {
             throw .invalidValue(value, attribute: name, on: element)
         }
@@ -117,7 +117,7 @@ extension OASIS.XLIFF.Reader.Attributes {
         return space
     }
 
-    mutating func xmlLanguage() throws(OASIS.XLIFF.Error) -> BCP47.Tag? {
+    mutating func xmlLanguage() throws(OASIS.XLIFF.Error) -> IETF.BCP.`47`.Tag? {
         try language(xml.removeValue(forKey: "lang"), attribute: "xml:lang")
     }
 

@@ -1,5 +1,5 @@
-import BCP_47
-import RFC_3987
+import IETF_BCP_47
+import IETF_RFC_3987
 import W3C_XML
 
 extension OASIS.XLIFF {
