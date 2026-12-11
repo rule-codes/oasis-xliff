@@ -3,7 +3,7 @@ public import W3C_XML
 
 extension OASIS.XLIFF {
 
-    public struct Source: Sendable, Hashable {
+    @frozen public struct Source: Sendable, Hashable {
 
         public var language: IETF.BCP.`47`.Tag?
 

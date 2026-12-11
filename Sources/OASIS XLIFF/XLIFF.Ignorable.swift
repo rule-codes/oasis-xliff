@@ -2,7 +2,7 @@ public import W3C_XML
 
 extension OASIS.XLIFF {
 
-    public struct Ignorable: Sendable, Hashable {
+    @frozen public struct Ignorable: Sendable, Hashable {
 
         public var id: OASIS.XLIFF.Identifier?
 

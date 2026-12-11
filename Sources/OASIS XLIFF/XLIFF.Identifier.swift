@@ -1,6 +1,6 @@
 extension OASIS.XLIFF {
 
-    public struct Identifier: Sendable, Hashable {
+    @frozen public struct Identifier: Sendable, Hashable {
 
         public let value: String
 

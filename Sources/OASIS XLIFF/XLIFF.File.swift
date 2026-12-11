@@ -3,7 +3,7 @@ public import IETF_RFC_3987
 
 extension OASIS.XLIFF {
 
-    public struct File: Sendable, Hashable {
+    @frozen public struct File: Sendable, Hashable {
 
         public var id: OASIS.XLIFF.Identifier
 

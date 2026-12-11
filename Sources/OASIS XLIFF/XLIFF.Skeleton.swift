@@ -3,7 +3,7 @@ public import W3C_XML
 
 extension OASIS.XLIFF {
 
-    public struct Skeleton: Sendable, Hashable {
+    @frozen public struct Skeleton: Sendable, Hashable {
 
         public var href: IETF.RFC.`3987`.IRI.Reference?
 

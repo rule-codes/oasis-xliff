@@ -1,6 +1,6 @@
 extension OASIS.XLIFF {
 
-    public enum Direction: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Direction: String, Sendable, Hashable, CaseIterable {
 
         case ltr
 

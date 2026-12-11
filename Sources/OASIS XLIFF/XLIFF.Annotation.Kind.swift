@@ -1,6 +1,6 @@
 extension OASIS.XLIFF.Annotation {
 
-    public enum Kind: Sendable, Hashable {
+    @frozen public enum Kind: Sendable, Hashable {
 
         case generic
 

@@ -1,6 +1,6 @@
 extension OASIS.XLIFF {
 
-    public enum Node: Sendable, Hashable {
+    @frozen public enum Node: Sendable, Hashable {
 
         case unit(OASIS.XLIFF.Unit)
 

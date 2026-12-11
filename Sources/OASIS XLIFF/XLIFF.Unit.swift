@@ -2,7 +2,7 @@ public import IETF_BCP_47
 
 extension OASIS.XLIFF {
 
-    public struct Unit: Sendable, Hashable {
+    @frozen public struct Unit: Sendable, Hashable {
 
         public var id: OASIS.XLIFF.Identifier
 

@@ -1,3 +1,3 @@
 extension OASIS {
-    public enum XLIFF {}
+    @frozen public enum XLIFF {}
 }

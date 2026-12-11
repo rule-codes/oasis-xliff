@@ -1,6 +1,6 @@
 extension OASIS.XLIFF {
 
-    public enum Version: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Version: String, Sendable, Hashable, CaseIterable {
 
         case v2_0 = "2.0"
 

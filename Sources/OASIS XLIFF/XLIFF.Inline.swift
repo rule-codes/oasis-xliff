@@ -1,6 +1,6 @@
 extension OASIS.XLIFF {
 
-    public indirect enum Inline: Sendable, Hashable {
+    @frozen public indirect enum Inline: Sendable, Hashable {
 
         case text(String)
 

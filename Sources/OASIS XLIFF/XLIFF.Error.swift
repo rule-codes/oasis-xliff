@@ -2,7 +2,7 @@ public import W3C_XML
 
 extension OASIS.XLIFF {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Sendable, Equatable {
 
         case xml(W3C.XML.Parse.Error)
 

@@ -1,6 +1,6 @@
 extension OASIS.XLIFF {
 
-    public enum State: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum State: String, Sendable, Hashable, CaseIterable {
 
         case initial
 

@@ -1,4 +1,4 @@
 extension OASIS.XLIFF {
 
-    public enum Code {}
+    @frozen public enum Code {}
 }

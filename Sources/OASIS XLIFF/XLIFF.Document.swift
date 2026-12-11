@@ -3,7 +3,7 @@ public import W3C_XML
 
 extension OASIS.XLIFF {
 
-    public struct Document: Sendable, Hashable {
+    @frozen public struct Document: Sendable, Hashable {
 
         public var version: OASIS.XLIFF.Version
 

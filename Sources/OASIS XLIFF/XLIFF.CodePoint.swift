@@ -1,6 +1,6 @@
 extension OASIS.XLIFF {
 
-    public struct CodePoint: Sendable, Hashable {
+    @frozen public struct CodePoint: Sendable, Hashable {
 
         public let value: UInt32
 

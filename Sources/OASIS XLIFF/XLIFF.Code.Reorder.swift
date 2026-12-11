@@ -1,6 +1,6 @@
 extension OASIS.XLIFF.Code {
 
-    public enum Reorder: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Reorder: String, Sendable, Hashable, CaseIterable {
 
         case yes
 

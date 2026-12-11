@@ -2,7 +2,7 @@ public import W3C_XML
 
 extension OASIS.XLIFF {
 
-    public struct Extensions: Sendable, Hashable {
+    @frozen public struct Extensions: Sendable, Hashable {
 
         public var namespaces: [W3C.XML.Namespace]
 

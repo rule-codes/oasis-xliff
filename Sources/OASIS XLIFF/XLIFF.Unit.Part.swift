@@ -1,6 +1,6 @@
 extension OASIS.XLIFF.Unit {
 
-    public enum Part: Sendable, Hashable {
+    @frozen public enum Part: Sendable, Hashable {
 
         case segment(OASIS.XLIFF.Segment)
 
