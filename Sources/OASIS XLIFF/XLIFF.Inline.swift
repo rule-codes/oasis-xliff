@@ -1,45 +1,50 @@
 extension OASIS.XLIFF {
 
-    @frozen public indirect enum Inline: Sendable, Hashable {
+    @frozen public enum Inline: Sendable, Hashable {
 
         case text(String)
 
         case codePoint(OASIS.XLIFF.CodePoint)
 
-        case standalone(OASIS.XLIFF.Code.Standalone)
+        indirect case standalone(OASIS.XLIFF.Code.Standalone)
 
-        case spanning(OASIS.XLIFF.Code.Spanning)
+        indirect case spanning(OASIS.XLIFF.Code.Spanning)
 
-        case start(OASIS.XLIFF.Code.Start)
+        indirect case start(OASIS.XLIFF.Code.Start)
 
-        case end(OASIS.XLIFF.Code.End)
+        indirect case end(OASIS.XLIFF.Code.End)
 
-        case annotation(OASIS.XLIFF.Annotation)
+        indirect case annotation(OASIS.XLIFF.Annotation)
 
-        case annotationStart(OASIS.XLIFF.Annotation.Start)
+        indirect case annotationStart(OASIS.XLIFF.Annotation.Start)
 
-        case annotationEnd(OASIS.XLIFF.Annotation.End)
+        indirect case annotationEnd(OASIS.XLIFF.Annotation.End)
     }
 }
 
 extension OASIS.XLIFF.Inline {
 
     public static func content(_ text: String) -> [OASIS.XLIFF.Inline] {
+        let scalars = text.unicodeScalars
         var result: [OASIS.XLIFF.Inline] = []
-        var run = ""
-        for scalar in OASIS.XLIFF.scalars(text) {
-            if W3C.XML.isChar(scalar) {
-                run.unicodeScalars.append(scalar)
-            } else {
-                if !run.isEmpty {
-                    result.append(.text(run))
-                    run = ""
+        var runStart = scalars.startIndex
+        var index = scalars.startIndex
+        while index < scalars.endIndex {
+            let scalar = scalars[index]
+            let next = scalars.index(after: index)
+            if !W3C.XML.isChar(scalar) {
+                if runStart < index {
+                    result.append(.text(String(scalars[runStart..<index])))
                 }
                 result.append(.codePoint(OASIS.XLIFF.CodePoint(scalar.value)))
+                runStart = next
             }
+            index = next
         }
-        if !run.isEmpty {
-            result.append(.text(run))
+        if runStart == scalars.startIndex, !text.isEmpty {
+            result.append(.text(text))
+        } else if runStart < scalars.endIndex {
+            result.append(.text(String(scalars[runStart...])))
         }
         return result
     }

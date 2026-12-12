@@ -77,31 +77,24 @@ extension OASIS.XLIFF.Unit {
     }
 
     public var targetText: String? {
-        let positions = targetPositions
-        var composed: [String?] = Array(repeating: nil, count: parts.count)
-        for (index, part) in parts.enumerated() {
-            let position = positions[index]
-            guard composed.indices.contains(position) else { return nil }
-            switch part {
+        var result = ""
+        for position in parts.indices {
+            guard let index = parts.indices.last(where: { targetPosition(of: $0) == position }) else {
+                return nil
+            }
+            switch parts[index] {
             case .segment(let segment):
                 guard let target = segment.target else { return nil }
-                composed[position] = target.text
+                result += target.text
 
             case .ignorable(let ignorable):
-                composed[position] = ignorable.target?.text ?? ignorable.source.text
+                result += ignorable.target?.text ?? ignorable.source.text
             }
-        }
-        var result = ""
-        for text in composed {
-            guard let text else { return nil }
-            result += text
         }
         return result
     }
 
-    var targetPositions: [Int] {
-        parts.enumerated().map { index, part in
-            part.target?.order.map { Int(exactly: $0).map { $0 - 1 } ?? -1 } ?? index
-        }
+    func targetPosition(of index: Int) -> Int {
+        parts[index].target?.order.map { Int(exactly: $0).map { $0 - 1 } ?? -1 } ?? index
     }
 }

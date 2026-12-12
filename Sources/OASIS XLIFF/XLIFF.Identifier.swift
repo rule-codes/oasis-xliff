@@ -25,6 +25,6 @@ extension OASIS.XLIFF.Identifier: CustomStringConvertible {
 extension OASIS.XLIFF.Identifier {
 
     var isToken: Bool {
-        !value.isEmpty && OASIS.XLIFF.scalars(value).allSatisfy(W3C.XML.isNameChar)
+        !value.isEmpty && value.unicodeScalars.allSatisfy(W3C.XML.isNameChar)
     }
 }
