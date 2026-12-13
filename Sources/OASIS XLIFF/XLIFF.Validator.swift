@@ -125,7 +125,7 @@ extension OASIS.XLIFF.Validator {
 
     func text(_ value: String?, in element: String) throws(OASIS.XLIFF.Error) {
         guard let value else { return }
-        guard value.unicodeScalars.allSatisfy(W3C.XML.isChar) else {
+        guard OASIS.XLIFF.scalars(of: value, satisfy: W3C.XML.isChar) else {
             throw .invalidCharacter(in: element)
         }
     }

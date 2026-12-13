@@ -25,6 +25,10 @@ extension OASIS.XLIFF {
 extension OASIS.XLIFF.Inline {
 
     public static func content(_ text: String) -> [OASIS.XLIFF.Inline] {
+        content(text, keeping: W3C.XML.isChar)
+    }
+
+    static func content(_ text: String, keeping production: (Unicode.Scalar) -> Bool) -> [OASIS.XLIFF.Inline] {
         let scalars = text.unicodeScalars
         var result: [OASIS.XLIFF.Inline] = []
         var runStart = scalars.startIndex
@@ -32,7 +36,7 @@ extension OASIS.XLIFF.Inline {
         while index < scalars.endIndex {
             let scalar = scalars[index]
             let next = scalars.index(after: index)
-            if !W3C.XML.isChar(scalar) {
+            if !production(scalar) {
                 if runStart < index {
                     result.append(.text(String(scalars[runStart..<index])))
                 }
