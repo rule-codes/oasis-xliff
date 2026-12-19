@@ -204,7 +204,7 @@ extension OASIS.XLIFF.Validator {
                 guard let limit = allowed[element.name.local] else {
                     throw .unexpectedElement(element.name.qualified, in: name)
                 }
-                let key = namespace + " " + element.name.local
+                let key = namespace.value + " " + element.name.local
                 counts[key, default: 0] += 1
                 if let limit, let count = counts[key], count > limit {
                     throw .unexpectedElement(element.name.qualified, in: name)

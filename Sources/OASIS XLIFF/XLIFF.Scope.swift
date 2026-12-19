@@ -4,11 +4,11 @@ extension OASIS.XLIFF {
 
     struct Scope: Sendable {
 
-        var bindings: [String: String]
+        var bindings: [String: IETF.RFC.`3987`.IRI.Reference]
 
-        var defaultNamespace: String?
+        var defaultNamespace: IETF.RFC.`3987`.IRI.Reference?
 
-        init(bindings: [String: String] = ["xml": OASIS.XLIFF.Namespace.xml], defaultNamespace: String? = nil) {
+        init(bindings: [String: IETF.RFC.`3987`.IRI.Reference] = ["xml": OASIS.XLIFF.Namespace.xml], defaultNamespace: IETF.RFC.`3987`.IRI.Reference? = nil) {
             self.bindings = bindings
             self.defaultNamespace = defaultNamespace
         }
@@ -23,19 +23,19 @@ extension OASIS.XLIFF.Scope {
             if let prefix = namespace.prefix {
                 copy.bindings[prefix] = namespace.uri
             } else {
-                copy.defaultNamespace = namespace.uri.isEmpty ? nil : namespace.uri
+                copy.defaultNamespace = namespace.uri
             }
         }
         return copy
     }
 
-    func element(_ name: W3C.XML.Name) throws(OASIS.XLIFF.Error) -> String? {
+    func element(_ name: W3C.XML.Name) throws(OASIS.XLIFF.Error) -> IETF.RFC.`3987`.IRI.Reference? {
         guard let prefix = name.prefix else { return defaultNamespace }
         guard let uri = bindings[prefix] else { throw .undeclaredPrefix(prefix) }
         return uri
     }
 
-    func attribute(_ name: W3C.XML.Name) throws(OASIS.XLIFF.Error) -> String? {
+    func attribute(_ name: W3C.XML.Name) throws(OASIS.XLIFF.Error) -> IETF.RFC.`3987`.IRI.Reference? {
         guard let prefix = name.prefix else { return nil }
         guard let uri = bindings[prefix] else { throw .undeclaredPrefix(prefix) }
         return uri
