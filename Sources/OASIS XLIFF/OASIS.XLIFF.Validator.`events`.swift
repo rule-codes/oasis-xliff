@@ -68,10 +68,7 @@ extension OASIS.XLIFF.Validator {
             let keys = Self.events(target.content).map(\.key)
             for sequence in Self.sequences(Self.events(part.source.content)) {
                 let expected = sequence.map(\.key)
-                let found = keys.indices.contains { start in
-                    start + expected.count <= keys.count && Array(keys[start..<start + expected.count]) == expected
-                }
-                guard found else { throw .nonReorderableSequence(sequence[0].id) }
+                guard keys.firstRange(of: expected) != nil else { throw .nonReorderableSequence(sequence[0].id) }
             }
             let present = Set(Self.flattened(target.content).compactMap(Self.removal))
             for item in Self.flattened(part.source.content) {

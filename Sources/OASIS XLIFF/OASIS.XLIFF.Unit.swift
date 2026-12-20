@@ -78,8 +78,12 @@ extension OASIS.XLIFF.Unit {
 
     public var targetText: String? {
         var result = ""
+        var last: [Int: Int] = [:]
+        for index in parts.indices {
+            last[targetPosition(of: index)] = index
+        }
         for position in parts.indices {
-            guard let index = parts.indices.last(where: { targetPosition(of: $0) == position }) else {
+            guard let index = last[position] else {
                 return nil
             }
             switch parts[index] {

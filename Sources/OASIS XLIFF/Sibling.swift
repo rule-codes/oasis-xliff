@@ -98,11 +98,14 @@ extension OASIS.XLIFF.Validator {
         }
         for part in unit.parts {
             guard let target = part.target else { continue }
-            let siblings = Self.flattened(part.source.content).compactMap(Self.identity)
+            var siblings: [Sibling: Int] = [:]
+            for (id, element) in Self.flattened(part.source.content).compactMap(Self.identity) {
+                siblings[Sibling(id: id, element: element), default: 0] += 1
+            }
             for item in Self.flattened(target.content) {
                 guard let (id, element) = Self.identity(item) else { continue }
                 let count = (sources[id] ?? 0) + (targets[id] ?? 0)
-                let corresponding = siblings.filter { $0.id == id && $0.element == element }.count == 1
+                let corresponding = siblings[Sibling(id: id, element: element)] == 1
                 guard count == 1 || (count == 2 && corresponding) else {
                     throw .duplicateIdentifier(id, element: element)
                 }
@@ -210,4 +213,9 @@ extension OASIS.XLIFF.Unit.Part {
         case .ignorable: "ignorable"
         }
     }
+}
+
+private struct Sibling: Hashable {
+    let id: OASIS.XLIFF.Identifier
+    let element: String
 }
