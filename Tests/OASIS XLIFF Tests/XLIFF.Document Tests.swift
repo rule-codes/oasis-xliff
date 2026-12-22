@@ -198,6 +198,21 @@ extension `XLIFF.Document Tests`.Test.Unit {
     }
 
     @Test
+    func `a code without an equivalent adds nothing to plain text`() {
+        let source = OASIS.XLIFF.Source(
+            content: [
+                .start(OASIS.XLIFF.Code.Start(id: "1", equivalent: "<")),
+                .text("a"),
+                .end(OASIS.XLIFF.Code.End(startReference: "1", equivalent: ">")),
+                .start(OASIS.XLIFF.Code.Start(id: "2")),
+                .spanning(OASIS.XLIFF.Code.Spanning(id: "3", content: [.text("b")])),
+                .end(OASIS.XLIFF.Code.End(startReference: "2")),
+            ]
+        )
+        #expect(source.text == "<a>b")
+    }
+
+    @Test
     func `a unit's target follows the order attribute and takes an ignorable's source when it has no target`()
         throws
     {
@@ -369,6 +384,101 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
         )
         #expect(throws: OASIS.XLIFF.Error.missingNonRemovableCode("1")) {
             try `XLIFF.Document Tests`.parse(text)
+        }
+    }
+
+    @Test
+    func `an ec with neither id nor startRef is refused, isolated or not`() {
+        for code in [#"<ec isolated="yes"/>"#, "<ec/>"] {
+            #expect(throws: OASIS.XLIFF.Error.invalidIsolation("")) {
+                try `XLIFF.Document Tests`.parse(
+                    `XLIFF.Document Tests`.document(#"<unit id="u"><segment><source>A\#(code)</source></segment></unit>"#, target: false)
+                )
+            }
+        }
+    }
+
+    @Test(arguments: [
+        (#"<ph id="1"/>"#, #"<ph id="1" dataRef="d"/>"#, #"<ph id="2" copyOf="1"/>"#),
+        (#"<pc id="1"/>"#, #"<pc id="1" dataRefStart="d" dataRefEnd="d"/>"#, #"<pc id="2" copyOf="1"/>"#),
+        (
+            #"<sc id="1" isolated="yes"/>"#, #"<sc id="1" isolated="yes" dataRef="d"/>"#,
+            #"<sc id="2" isolated="yes" copyOf="1"/>"#
+        ),
+        (
+            #"<ec id="1" isolated="yes"/>"#, #"<ec id="1" isolated="yes" dataRef="d"/>"#,
+            #"<ec id="2" isolated="yes" copyOf="1"/>"#
+        ),
+    ])
+    func `copyOf names a code without original data and refuses one that has it`(plain: String, held: String, copy: String) throws {
+        func text(_ base: String) -> String {
+            `XLIFF.Document Tests`.document(
+                """
+                <unit id="u"><originalData><data id="d">x</data></originalData>\
+                <segment><source>\(base)\(copy)</source></segment></unit>
+                """,
+                target: false
+            )
+        }
+        let document = try `XLIFF.Document Tests`.parse(text(plain))
+        #expect(try OASIS.XLIFF.Document(parsing: document.bytes) == document)
+        #expect(throws: OASIS.XLIFF.Error.notCopyable("1")) { try `XLIFF.Document Tests`.parse(text(held)) }
+    }
+
+    @Test
+    func `a comment names a note of its own unit, through that unit and the groups that hold it`() throws {
+        func text(_ reference: String) -> String {
+            `XLIFF.Document Tests`.document(
+                """
+                <group id="g1"><unit id="u1"><notes><note id="n1">Note</note></notes><segment><source>\
+                <mrk id="m1" type="comment" ref="\(reference)">A</mrk></source></segment></unit></group>
+                """,
+                target: false
+            )
+        }
+        for reference in ["#u=u1/n=n1", "#g=g1/u=u1/n=n1", "#/f=f1/g=g1/u=u1/n=n1"] {
+            #expect(throws: Never.self) { try `XLIFF.Document Tests`.parse(text(reference)) }
+        }
+        for reference in ["#u=u2/n=n1", "#g=g2/u=u1/n=n1", "#/f=f2/u=u1/n=n1", "#g=g1/n=n1"] {
+            #expect(throws: OASIS.XLIFF.Error.invalidCommentAnnotation("m1")) {
+                try `XLIFF.Document Tests`.parse(text(reference))
+            }
+        }
+    }
+
+    @Test
+    func `attributes of the xml namespace on a unit are kept in order of name`() throws {
+        let document = try `XLIFF.Document Tests`.parse(
+            `XLIFF.Document Tests`.document(
+                #"<unit id="u" xml:id="x" xml:base="urn:b"><segment><source>A</source></segment></unit>"#,
+                target: false
+            )
+        )
+        #expect(
+            document.units[0].extensions.attributes == [
+                W3C.XML.Attribute(name: W3C.XML.Name(local: "base", prefix: "xml"), value: "urn:b"),
+                W3C.XML.Attribute(name: W3C.XML.Name(local: "id", prefix: "xml"), value: "x"),
+            ]
+        )
+        #expect(try OASIS.XLIFF.Document(parsing: document.bytes) == document)
+    }
+
+    @Test
+    func `original data holds text and code points, and any other inline is refused by its element`() throws {
+        func validate(_ inline: OASIS.XLIFF.Inline) throws {
+            var unit = OASIS.XLIFF.Unit(id: "u", source: "A")
+            unit.originalData = [OASIS.XLIFF.Data(id: "d", content: [inline])]
+            _ = try OASIS.XLIFF.Document(source: IETF.BCP.`47`.Tag("en"), target: IETF.BCP.`47`.Tag("nl"), units: [unit])
+        }
+        try validate(.codePoint(OASIS.XLIFF.CodePoint(3)))
+        #expect(throws: OASIS.XLIFF.Error.unexpectedElement("ph", in: "data")) {
+            try validate(.standalone(OASIS.XLIFF.Code.Standalone(id: "1")))
+        }
+        #expect(throws: OASIS.XLIFF.Error.unexpectedElement("ec", in: "data")) {
+            try validate(.end(OASIS.XLIFF.Code.End(startReference: "1")))
+        }
+        #expect(throws: OASIS.XLIFF.Error.unexpectedElement("em", in: "data")) {
+            try validate(.annotationEnd(OASIS.XLIFF.Annotation.End(startReference: "1")))
         }
     }
 

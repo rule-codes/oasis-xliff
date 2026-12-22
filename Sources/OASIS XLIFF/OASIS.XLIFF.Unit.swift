@@ -99,6 +99,6 @@ extension OASIS.XLIFF.Unit {
     }
 
     func targetPosition(of index: Int) -> Int {
-        parts[index].target?.order.map { Int(exactly: $0).map { $0 - 1 } ?? -1 } ?? index
+        parts[index].target?.order.map { Int(bitPattern: $0 &- 1) } ?? index
     }
 }

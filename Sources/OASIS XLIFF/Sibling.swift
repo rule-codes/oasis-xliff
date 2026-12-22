@@ -23,7 +23,7 @@ extension OASIS.XLIFF.Validator {
                     }
                 } else {
                     guard let reference = code.startReference, code.id == nil else {
-                        throw .invalidIsolation(code.id ?? code.startReference ?? "")
+                        throw .invalidIsolation(code.id ?? "")
                     }
                     guard code.direction == nil else { throw .unexpectedAttribute("dir", on: "ec") }
                     guard !isolated.contains(reference) else { throw .invalidIsolation(reference) }
@@ -71,18 +71,16 @@ extension OASIS.XLIFF.Validator {
     }
 
     func identifiers(_ unit: OASIS.XLIFF.Unit) throws(OASIS.XLIFF.Error) {
-        var sources: [OASIS.XLIFF.Identifier: Int] = [:]
+        var sources: Set<OASIS.XLIFF.Identifier> = []
         for part in unit.parts {
             if let id = part.id {
-                sources[id, default: 0] += 1
-                if sources[id] ?? 0 > 1 {
+                guard sources.insert(id).inserted else {
                     throw .duplicateIdentifier(id, element: part.element)
                 }
             }
             for item in Self.flattened(part.source.content) {
                 if let (id, element) = Self.identity(item) {
-                    sources[id, default: 0] += 1
-                    if sources[id] ?? 0 > 1 {
+                    guard sources.insert(id).inserted else {
                         throw .duplicateIdentifier(id, element: element)
                     }
                 }
@@ -104,9 +102,8 @@ extension OASIS.XLIFF.Validator {
             }
             for item in Self.flattened(target.content) {
                 guard let (id, element) = Self.identity(item) else { continue }
-                let count = (sources[id] ?? 0) + (targets[id] ?? 0)
                 let corresponding = siblings[Sibling(id: id, element: element)] == 1
-                guard count == 1 || (count == 2 && corresponding) else {
+                guard targets[id] == 1, corresponding || !sources.contains(id) else {
                     throw .duplicateIdentifier(id, element: element)
                 }
             }

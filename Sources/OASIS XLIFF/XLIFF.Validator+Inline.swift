@@ -224,8 +224,7 @@ extension OASIS.XLIFF.Validator {
         guard let fragment, fragment.selectors.last?.prefix == "n", let note = fragment.selector("n") else {
             throw .invalidCommentAnnotation(id)
         }
-        let structural = fragment.selectors.filter { ["f", "g", "u"].contains($0.prefix ?? "") }
-        if !structural.isEmpty {
+        if ["f", "g", "u"].contains(where: { fragment.selector($0) != nil }) {
             guard fragment.selector("u") == unit.id,
                 fragment.selector("f").map({ $0 == context.file }) ?? true,
                 fragment.selector("g").map(context.groups.contains) ?? true

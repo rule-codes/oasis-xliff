@@ -24,15 +24,10 @@ extension OASIS.XLIFF.Validator {
                 throw .invalidValue(OASIS.XLIFF.Space.default.description, attribute: "xml:space", on: "data")
             }
             for piece in item.content {
-                switch piece {
-                case .text:
-                    break
-
-                case .codePoint(let point):
+                if case .codePoint(let point) = piece {
                     try codePoint(point)
-
-                default:
-                    throw .unexpectedElement(Self.identity(piece)?.element ?? "inline", in: "data")
+                } else if let element = Self.element(piece) {
+                    throw .unexpectedElement(element, in: "data")
                 }
             }
         }
@@ -109,16 +104,33 @@ extension OASIS.XLIFF.Validator {
 
 extension OASIS.XLIFF.Validator {
 
-    static func identity(_ inline: OASIS.XLIFF.Inline) -> (id: OASIS.XLIFF.Identifier, element: String)? {
+    static func element(_ inline: OASIS.XLIFF.Inline) -> String? {
         switch inline {
-        case .standalone(let code): (code.id, "ph")
-        case .spanning(let code): (code.id, "pc")
-        case .start(let code): (code.id, "sc")
-        case .end(let code): code.id.map { ($0, "ec") }
-        case .annotation(let annotation): (annotation.id, "mrk")
-        case .annotationStart(let annotation): (annotation.id, "sm")
-        case .text, .codePoint, .annotationEnd: nil
+        case .text: nil
+        case .codePoint: "cp"
+        case .standalone: "ph"
+        case .spanning: "pc"
+        case .start: "sc"
+        case .end: "ec"
+        case .annotation: "mrk"
+        case .annotationStart: "sm"
+        case .annotationEnd: "em"
         }
+    }
+
+    static func identity(_ inline: OASIS.XLIFF.Inline) -> (id: OASIS.XLIFF.Identifier, element: String)? {
+        let id: OASIS.XLIFF.Identifier? =
+            switch inline {
+            case .standalone(let code): code.id
+            case .spanning(let code): code.id
+            case .start(let code): code.id
+            case .end(let code): code.id
+            case .annotation(let annotation): annotation.id
+            case .annotationStart(let annotation): annotation.id
+            case .text, .codePoint, .annotationEnd: nil
+            }
+        guard let id, let element = element(inline) else { return nil }
+        return (id, element)
     }
 
     static func flattened(_ content: [OASIS.XLIFF.Inline]) -> [OASIS.XLIFF.Inline] {

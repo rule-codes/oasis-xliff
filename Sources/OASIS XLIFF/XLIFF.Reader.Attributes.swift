@@ -137,8 +137,8 @@ extension OASIS.XLIFF.Reader.Attributes {
         if let name = core.keys.sorted().first {
             throw .unexpectedAttribute(name, on: element)
         }
-        var attributes: [W3C.XML.Attribute] = xml.keys.sorted().map { key in
-            W3C.XML.Attribute(name: W3C.XML.Name(local: key, prefix: "xml"), value: xml[key] ?? "")
+        var attributes: [W3C.XML.Attribute] = xml.sorted { $0.key < $1.key }.map { key, value in
+            W3C.XML.Attribute(name: W3C.XML.Name(local: key, prefix: "xml"), value: value)
         }
         attributes += foreign
         return OASIS.XLIFF.Extensions(namespaces: namespaces, attributes: attributes)

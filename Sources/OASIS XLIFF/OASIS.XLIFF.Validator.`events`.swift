@@ -19,7 +19,7 @@ extension OASIS.XLIFF.Validator {
                 result.append(Event(key: "sc " + code.id.value, id: code.id, reorder: code.canReorder ?? .yes))
 
             case .end(let code):
-                let id = code.startReference ?? code.id ?? ""
+                guard let id = code.startReference ?? code.id else { break }
                 result.append(Event(key: "ec " + id.value, id: id, reorder: code.canReorder ?? .yes))
 
             case .annotation(let annotation):
