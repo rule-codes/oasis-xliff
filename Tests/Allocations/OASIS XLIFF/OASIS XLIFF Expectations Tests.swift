@@ -40,7 +40,11 @@
             let source = try IETF.BCP.`47`.Tag("en")
             let target = try IETF.BCP.`47`.Tag("nl")
             Self.record("OASIS.XLIFF.Document.init(source:target:file:units:)", expected: 41) {
-                Benchmark.consume(try? OASIS.XLIFF.Document(source: source, target: target, units: units))
+                do throws(OASIS.XLIFF.Error) {
+                    Benchmark.consume(try OASIS.XLIFF.Document(source: source, target: target, units: units))
+                } catch {
+                    Issue.record(error)
+                }
             }
         }
 
@@ -81,7 +85,11 @@
         func `OASIS.XLIFF.Document.validate(prefixes:) measured`() throws {
             let document = try Self.document()
             Self.record("OASIS.XLIFF.Document.validate(prefixes:)", expected: 39) {
-                Benchmark.consume(try? document.validate())
+                do throws(OASIS.XLIFF.Error) {
+                    Benchmark.consume(try document.validate())
+                } catch {
+                    Issue.record(error)
+                }
             }
         }
 
@@ -89,7 +97,11 @@
         func `OASIS.XLIFF.Document.init(parsing:prefixes:) measured`() throws {
             let bytes = try Self.document().bytes
             Self.record("OASIS.XLIFF.Document.init(parsing:prefixes:)", expected: 3483) {
-                Benchmark.consume(try? OASIS.XLIFF.Document(parsing: bytes))
+                do throws(OASIS.XLIFF.Error) {
+                    Benchmark.consume(try OASIS.XLIFF.Document(parsing: bytes))
+                } catch {
+                    Issue.record(error)
+                }
             }
         }
 
