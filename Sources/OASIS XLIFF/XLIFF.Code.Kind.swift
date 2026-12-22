@@ -1,6 +1,6 @@
 extension OASIS.XLIFF.Code {
 
-    @frozen public enum Kind: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Kind: String, Hashable, CaseIterable {
 
         case fmt
 

@@ -1,6 +1,6 @@
 extension OASIS.XLIFF {
 
-    @frozen public enum Space: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Space: String, Hashable, CaseIterable {
 
         case `default`
 

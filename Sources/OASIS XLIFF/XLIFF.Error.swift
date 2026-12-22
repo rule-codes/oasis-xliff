@@ -2,7 +2,7 @@ public import W3C_XML
 
 extension OASIS.XLIFF {
 
-    @frozen public enum Error: Swift::Error, Sendable, Equatable {
+    @frozen public enum Error: Swift::Error, Equatable {
 
         case xml(W3C.XML.Parse.Error)
 
@@ -69,3 +69,5 @@ extension OASIS.XLIFF {
         case invalidFragment(String)
     }
 }
+
+extension OASIS.XLIFF.Error: Swift.Hashable {}

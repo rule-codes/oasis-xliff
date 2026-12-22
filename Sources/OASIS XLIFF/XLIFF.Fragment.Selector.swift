@@ -1,6 +1,6 @@
 extension OASIS.XLIFF.Fragment {
 
-    @frozen public struct Selector: Sendable, Hashable {
+    @frozen public struct Selector: Hashable {
 
         public let prefix: String?
 

@@ -1,6 +1,6 @@
 extension OASIS.XLIFF {
 
-    @frozen public struct Fragment: Sendable, Hashable {
+    @frozen public struct Fragment: Hashable {
 
         public let isAbsolute: Bool
 

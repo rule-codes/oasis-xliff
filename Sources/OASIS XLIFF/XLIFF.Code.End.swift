@@ -1,6 +1,6 @@
 extension OASIS.XLIFF.Code {
 
-    @frozen public struct End: Sendable, Hashable {
+    @frozen public struct End: Hashable {
 
         public var id: OASIS.XLIFF.Identifier?
 

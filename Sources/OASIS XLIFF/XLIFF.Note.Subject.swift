@@ -1,6 +1,6 @@
 extension OASIS.XLIFF.Note {
 
-    @frozen public enum Subject: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Subject: String, Hashable, CaseIterable {
 
         case source
 
