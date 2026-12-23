@@ -8,7 +8,7 @@ extension OASIS.XLIFF.Document {
     ) throws(OASIS.XLIFF.Error) {
         let xml: W3C.XML.Document
         do throws(W3C.XML.Parse.Error) {
-            xml = try W3C.XML.parse(bytes)
+            xml = try W3C.XML.Document(bytes)
         } catch {
             throw .xml(error)
         }
