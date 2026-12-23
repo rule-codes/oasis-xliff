@@ -288,9 +288,14 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
 
     @Test
     func `XML that is not well-formed fails with the XML error`() {
-        #expect(throws: OASIS.XLIFF.Error.xml(.missingRootElement)) {
-            try `XLIFF.Document Tests`.parse("")
+        let error = #expect(throws: OASIS.XLIFF.Error.self) {
+            try `XLIFF.Document Tests`.parse("\n")
         }
+        guard case .xml(let xml) = error else {
+            Issue.record("\(String(describing: error)) is no XML error")
+            return
+        }
+        #expect("\(xml)" == "Missing root element at line 2, column 1 (byte 1)")
     }
 
     @Test
