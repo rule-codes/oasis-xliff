@@ -122,10 +122,10 @@ extension OASIS.XLIFF.Reader.Attributes {
     }
 
     func finish() throws(OASIS.XLIFF.Error) {
-        if let name = core.keys.sorted().first {
+        if let name = core.keys.min() {
             throw .unexpectedAttribute(name, on: element)
         }
-        if let name = xml.keys.sorted().first {
+        if let name = xml.keys.min() {
             throw .unexpectedAttribute("xml:" + name, on: element)
         }
         if let attribute = foreign.first {
@@ -134,7 +134,7 @@ extension OASIS.XLIFF.Reader.Attributes {
     }
 
     func extensions(_ namespaces: [W3C.XML.Namespace]) throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Extensions {
-        if let name = core.keys.sorted().first {
+        if let name = core.keys.min() {
             throw .unexpectedAttribute(name, on: element)
         }
         var attributes: [W3C.XML.Attribute] = xml.sorted { $0.key < $1.key }.map { key, value in
