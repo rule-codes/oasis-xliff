@@ -31,7 +31,7 @@ extension OASIS.XLIFF.Writer.Attributes {
     }
 
     mutating func add(_ name: String, _ value: [OASIS.XLIFF.Identifier]?) {
-        add(name, value.map { $0.map(\.value).joined(separator: " ") })
+        add(name, value.map { $0.map({ $0.value }).joined(separator: " ") })
     }
 
     mutating func add<Value: CustomStringConvertible>(_ name: String, _ value: Value?) {

@@ -53,8 +53,12 @@ extension OASIS.XLIFF.Validator {
         return result
     }
 
+    static func holds(_ run: [String], in keys: [String]) -> Bool {
+        keys.indices.contains { keys[$0...].starts(with: run) }
+    }
+
     func hints(_ unit: OASIS.XLIFF.Unit) throws(OASIS.XLIFF.Error) {
-        for side in [unit.parts.map(\.source.content), unit.parts.compactMap(\.target?.content)] {
+        for side in [unit.parts.map({ $0.source.content }), unit.parts.compactMap({ $0.target?.content })] {
             var previous: OASIS.XLIFF.Code.Reorder?
             for event in Self.events(side.flatMap { $0 }) {
                 if event.reorder == .no, previous == nil || previous == .yes {
@@ -65,10 +69,10 @@ extension OASIS.XLIFF.Validator {
         }
         for part in unit.parts {
             guard let target = part.target else { continue }
-            let keys = Self.events(target.content).map(\.key)
+            let keys = Self.events(target.content).map({ $0.key })
             for sequence in Self.sequences(Self.events(part.source.content)) {
-                let expected = sequence.map(\.key)
-                guard keys.firstRange(of: expected) != nil else { throw .nonReorderableSequence(sequence[0].id) }
+                let expected = sequence.map({ $0.key })
+                guard Self.holds(expected, in: keys) else { throw .nonReorderableSequence(sequence[0].id) }
             }
             let present = Set(Self.flattened(target.content).compactMap(Self.removal))
             for item in Self.flattened(part.source.content) {

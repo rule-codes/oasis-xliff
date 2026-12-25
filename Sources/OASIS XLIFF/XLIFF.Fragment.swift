@@ -20,7 +20,7 @@ extension OASIS.XLIFF {
                     pieces.count == 2
                     ? Selector(prefix: String(pieces[0]), id: OASIS.XLIFF.Identifier(String(pieces[1])))
                     : Selector(prefix: nil, id: OASIS.XLIFF.Identifier(String(part)))
-                guard selector.id.isToken, selector.prefix.map(\.isToken) ?? true else {
+                guard selector.id.isToken, selector.prefix.map({ $0.isToken }) ?? true else {
                     throw .invalidFragment(text)
                 }
                 selectors.append(selector)

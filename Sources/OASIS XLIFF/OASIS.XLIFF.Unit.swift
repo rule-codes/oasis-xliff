@@ -45,7 +45,7 @@ extension OASIS.XLIFF {
 extension OASIS.XLIFF.Unit {
 
     public var sourceText: String {
-        parts.map(\.source.text).joined()
+        parts.map({ $0.source.text }).joined()
     }
 
     public var targetText: String? {

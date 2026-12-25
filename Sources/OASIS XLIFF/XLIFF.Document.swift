@@ -47,7 +47,7 @@ extension OASIS.XLIFF.Document {
 extension OASIS.XLIFF.Document {
 
     public var units: [OASIS.XLIFF.Unit] {
-        files.flatMap(\.units)
+        files.flatMap({ $0.units })
     }
 
     public var targets: [OASIS.XLIFF.Identifier: String] {
