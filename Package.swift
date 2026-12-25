@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
-        .package(url: "https://github.com/rule-codes/oasis", branch: "main"),
+        .package(url: "https://github.com/rule-codes/oasis-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-bcp-47", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
@@ -26,7 +26,7 @@ let package = Package(
             name: "OASIS XLIFF",
             dependencies: [
                 .product(name: "Product Macro", package: "product"),
-                .product(name: "OASIS", package: "oasis"),
+                .product(name: "OASIS", package: "oasis-publications"),
                 .product(name: "W3C XML", package: "w3c-xml"),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
