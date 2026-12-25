@@ -1,5 +1,8 @@
+import Product_Macro
+
 extension OASIS.XLIFF.Code {
 
+    @Memberwise
     @frozen public struct Start: Hashable {
 
         public var id: OASIS.XLIFF.Identifier
@@ -30,40 +33,6 @@ extension OASIS.XLIFF.Code {
 
         public var direction: OASIS.XLIFF.Direction?
 
-        public var extensions: OASIS.XLIFF.Extensions
-
-        public init(
-            id: OASIS.XLIFF.Identifier,
-            isolated: Bool? = nil,
-            canCopy: Bool? = nil,
-            canDelete: Bool? = nil,
-            canOverlap: Bool? = nil,
-            canReorder: Reorder? = nil,
-            copyOf: OASIS.XLIFF.Identifier? = nil,
-            display: String? = nil,
-            equivalent: String? = nil,
-            data: OASIS.XLIFF.Identifier? = nil,
-            subFlows: [OASIS.XLIFF.Identifier]? = nil,
-            type: Kind? = nil,
-            subType: String? = nil,
-            direction: OASIS.XLIFF.Direction? = nil,
-            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions()
-        ) {
-            self.id = id
-            self.isolated = isolated
-            self.canCopy = canCopy
-            self.canDelete = canDelete
-            self.canOverlap = canOverlap
-            self.canReorder = canReorder
-            self.copyOf = copyOf
-            self.display = display
-            self.equivalent = equivalent
-            self.data = data
-            self.subFlows = subFlows
-            self.type = type
-            self.subType = subType
-            self.direction = direction
-            self.extensions = extensions
-        }
+        public var extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions()
     }
 }

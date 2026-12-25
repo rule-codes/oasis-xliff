@@ -1,5 +1,8 @@
+import Product_Macro
+
 extension OASIS.XLIFF.Annotation {
 
+    @Memberwise
     @frozen public struct Start: Hashable {
 
         public var id: OASIS.XLIFF.Identifier
@@ -12,22 +15,6 @@ extension OASIS.XLIFF.Annotation {
 
         public var value: String?
 
-        public var extensions: OASIS.XLIFF.Extensions
-
-        public init(
-            id: OASIS.XLIFF.Identifier,
-            translate: Bool? = nil,
-            type: Kind? = nil,
-            reference: String? = nil,
-            value: String? = nil,
-            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions()
-        ) {
-            self.id = id
-            self.translate = translate
-            self.type = type
-            self.reference = reference
-            self.value = value
-            self.extensions = extensions
-        }
+        public var extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions()
     }
 }

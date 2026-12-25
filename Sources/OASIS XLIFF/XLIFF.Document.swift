@@ -1,11 +1,13 @@
 public import IETF_BCP_47
+import Product_Macro
 public import W3C_XML
 
 extension OASIS.XLIFF {
 
+    @Memberwise
     @frozen public struct Document: Sendable, Hashable {
 
-        public var version: OASIS.XLIFF.Version
+        public var version: OASIS.XLIFF.Version = .v2_1
 
         public var sourceLanguage: IETF.BCP.`47`.Tag
 
@@ -15,35 +17,13 @@ extension OASIS.XLIFF {
 
         public var language: IETF.BCP.`47`.Tag?
 
-        public var extensions: OASIS.XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions()
 
         public var files: [OASIS.XLIFF.File]
 
-        public var prologue: [W3C.XML.Content]
+        public var prologue: [W3C.XML.Content] = []
 
-        public var epilogue: [W3C.XML.Content]
-
-        public init(
-            version: OASIS.XLIFF.Version = .v2_1,
-            sourceLanguage: IETF.BCP.`47`.Tag,
-            targetLanguage: IETF.BCP.`47`.Tag? = nil,
-            space: OASIS.XLIFF.Space? = nil,
-            language: IETF.BCP.`47`.Tag? = nil,
-            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
-            files: [OASIS.XLIFF.File],
-            prologue: [W3C.XML.Content] = [],
-            epilogue: [W3C.XML.Content] = []
-        ) {
-            self.version = version
-            self.sourceLanguage = sourceLanguage
-            self.targetLanguage = targetLanguage
-            self.space = space
-            self.language = language
-            self.extensions = extensions
-            self.files = files
-            self.prologue = prologue
-            self.epilogue = epilogue
-        }
+        public var epilogue: [W3C.XML.Content] = []
     }
 }
 

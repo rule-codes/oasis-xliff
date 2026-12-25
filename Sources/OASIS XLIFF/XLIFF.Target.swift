@@ -1,8 +1,10 @@
 public import IETF_BCP_47
+import Product_Macro
 public import W3C_XML
 
 extension OASIS.XLIFF {
 
+    @Memberwise
     @frozen public struct Target: Sendable, Hashable {
 
         public var language: IETF.BCP.`47`.Tag?
@@ -11,23 +13,9 @@ extension OASIS.XLIFF {
 
         public var order: UInt?
 
-        public var namespaces: [W3C.XML.Namespace]
+        public var namespaces: [W3C.XML.Namespace] = []
 
-        public var content: [OASIS.XLIFF.Inline]
-
-        public init(
-            language: IETF.BCP.`47`.Tag? = nil,
-            space: OASIS.XLIFF.Space? = nil,
-            order: UInt? = nil,
-            namespaces: [W3C.XML.Namespace] = [],
-            content: [OASIS.XLIFF.Inline] = []
-        ) {
-            self.language = language
-            self.space = space
-            self.order = order
-            self.namespaces = namespaces
-            self.content = content
-        }
+        public var content: [OASIS.XLIFF.Inline] = []
 
         public init(_ text: String) {
             self.init(content: OASIS.XLIFF.Inline.content(text))

@@ -1,7 +1,9 @@
 public import IETF_BCP_47
+import Product_Macro
 
 extension OASIS.XLIFF {
 
+    @Memberwise
     @frozen public struct Unit: Sendable, Hashable {
 
         public var id: OASIS.XLIFF.Identifier
@@ -22,43 +24,13 @@ extension OASIS.XLIFF {
 
         public var type: String?
 
-        public var extensions: OASIS.XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions()
 
-        public var notes: [OASIS.XLIFF.Note]
+        public var notes: [OASIS.XLIFF.Note] = []
 
-        public var originalData: [OASIS.XLIFF.Data]
+        public var originalData: [OASIS.XLIFF.Data] = []
 
         public var parts: [Part]
-
-        public init(
-            id: OASIS.XLIFF.Identifier,
-            name: String? = nil,
-            canResegment: Bool? = nil,
-            translate: Bool? = nil,
-            sourceDirection: OASIS.XLIFF.Direction? = nil,
-            targetDirection: OASIS.XLIFF.Direction? = nil,
-            space: OASIS.XLIFF.Space? = nil,
-            language: IETF.BCP.`47`.Tag? = nil,
-            type: String? = nil,
-            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
-            notes: [OASIS.XLIFF.Note] = [],
-            originalData: [OASIS.XLIFF.Data] = [],
-            parts: [Part]
-        ) {
-            self.id = id
-            self.name = name
-            self.canResegment = canResegment
-            self.translate = translate
-            self.sourceDirection = sourceDirection
-            self.targetDirection = targetDirection
-            self.space = space
-            self.language = language
-            self.type = type
-            self.extensions = extensions
-            self.notes = notes
-            self.originalData = originalData
-            self.parts = parts
-        }
 
         public init(id: OASIS.XLIFF.Identifier, source: String, target: String? = nil, notes: [OASIS.XLIFF.Note] = []) {
             self.init(

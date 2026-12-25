@@ -1,8 +1,10 @@
 public import IETF_BCP_47
 public import IETF_RFC_3987
+import Product_Macro
 
 extension OASIS.XLIFF {
 
+    @Memberwise
     @frozen public struct File: Sendable, Hashable {
 
         public var id: OASIS.XLIFF.Identifier
@@ -23,39 +25,11 @@ extension OASIS.XLIFF {
 
         public var skeleton: OASIS.XLIFF.Skeleton?
 
-        public var extensions: OASIS.XLIFF.Extensions
+        public var extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions()
 
-        public var notes: [OASIS.XLIFF.Note]
+        public var notes: [OASIS.XLIFF.Note] = []
 
         public var nodes: [OASIS.XLIFF.Node]
-
-        public init(
-            id: OASIS.XLIFF.Identifier,
-            original: IETF.RFC.`3987`.IRI.Reference? = nil,
-            canResegment: Bool? = nil,
-            translate: Bool? = nil,
-            sourceDirection: OASIS.XLIFF.Direction? = nil,
-            targetDirection: OASIS.XLIFF.Direction? = nil,
-            space: OASIS.XLIFF.Space? = nil,
-            language: IETF.BCP.`47`.Tag? = nil,
-            skeleton: OASIS.XLIFF.Skeleton? = nil,
-            extensions: OASIS.XLIFF.Extensions = OASIS.XLIFF.Extensions(),
-            notes: [OASIS.XLIFF.Note] = [],
-            nodes: [OASIS.XLIFF.Node]
-        ) {
-            self.id = id
-            self.original = original
-            self.canResegment = canResegment
-            self.translate = translate
-            self.sourceDirection = sourceDirection
-            self.targetDirection = targetDirection
-            self.space = space
-            self.language = language
-            self.skeleton = skeleton
-            self.extensions = extensions
-            self.notes = notes
-            self.nodes = nodes
-        }
     }
 }
 
