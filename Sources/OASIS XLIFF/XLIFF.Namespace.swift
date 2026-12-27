@@ -32,15 +32,15 @@ extension OASIS.XLIFF.Namespace {
 
 extension OASIS.XLIFF.Namespace {
 
-    static func moduleElements(at point: Point) -> [IETF.RFC.`3987`.IRI.Reference: [String: Int?]] {
+    static func moduleElements(at point: Point) -> [IETF.RFC.`3987`.IRI.Reference: [String: Occurrence]] {
         switch point {
         case .file:
             [
-                metadata: ["metadata": 1],
-                resourceData: ["resourceData": 1],
-                sizeRestriction: ["profiles": 1, "data": 1],
-                validation: ["validation": 1],
-                its: ["provenanceRecords": nil],
+                metadata: ["metadata": .once],
+                resourceData: ["resourceData": .once],
+                sizeRestriction: ["profiles": .once, "data": .once],
+                validation: ["validation": .once],
+                its: ["provenanceRecords": .repeated],
                 matches: [:],
                 glossary: [:],
                 formatStyle: [:],
@@ -49,11 +49,11 @@ extension OASIS.XLIFF.Namespace {
 
         case .group:
             [
-                metadata: ["metadata": 1],
+                metadata: ["metadata": .once],
                 resourceData: [:],
-                sizeRestriction: ["data": 1],
-                validation: ["validation": 1],
-                its: ["provenanceRecords": nil],
+                sizeRestriction: ["data": .once],
+                validation: ["validation": .once],
+                its: ["provenanceRecords": .repeated],
                 matches: [:],
                 glossary: [:],
                 formatStyle: [:],
@@ -62,13 +62,13 @@ extension OASIS.XLIFF.Namespace {
 
         case .unit:
             [
-                metadata: ["metadata": 1],
-                resourceData: ["resourceData": 1],
-                sizeRestriction: ["data": 1],
-                validation: ["validation": 1],
-                its: ["provenanceRecords": nil, "locQualityIssues": nil],
-                matches: ["matches": 1],
-                glossary: ["glossary": 1],
+                metadata: ["metadata": .once],
+                resourceData: ["resourceData": .once],
+                sizeRestriction: ["data": .once],
+                validation: ["validation": .once],
+                its: ["provenanceRecords": .repeated, "locQualityIssues": .repeated],
+                matches: ["matches": .once],
+                glossary: ["glossary": .once],
                 formatStyle: [:],
                 itsMapping: [:],
             ]

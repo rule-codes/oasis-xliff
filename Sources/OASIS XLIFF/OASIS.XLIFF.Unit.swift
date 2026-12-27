@@ -50,15 +50,15 @@ extension OASIS.XLIFF.Unit {
 
     public var targetText: String? {
         var result = ""
-        var last: [Int: Int] = [:]
-        for index in parts.indices {
-            last[targetPosition(of: index)] = index
+        var ordered: [Int: Part] = [:]
+        for (index, part) in parts.enumerated() {
+            ordered[part.targetPosition(at: index)] = part
         }
         for position in parts.indices {
-            guard let index = last[position] else {
+            guard let part = ordered[position] else {
                 return nil
             }
-            switch parts[index] {
+            switch part {
             case .segment(let segment):
                 guard let target = segment.target else { return nil }
                 result += target.text
@@ -69,8 +69,11 @@ extension OASIS.XLIFF.Unit {
         }
         return result
     }
+}
 
-    func targetPosition(of index: Int) -> Int {
-        parts[index].target?.order.map { Int(bitPattern: $0 &- 1) } ?? index
+extension OASIS.XLIFF.Unit.Part {
+
+    func targetPosition(at index: Int) -> Int {
+        target?.order.map { Int(bitPattern: $0 &- 1) } ?? index
     }
 }

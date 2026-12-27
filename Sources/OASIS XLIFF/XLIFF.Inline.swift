@@ -30,25 +30,18 @@ extension OASIS.XLIFF.Inline {
 
     static func content(_ text: String, keeping production: (Unicode.Scalar) -> Bool) -> [OASIS.XLIFF.Inline] {
         let scalars = text.unicodeScalars
+        guard !scalars.allSatisfy(production) else { return text.isEmpty ? [] : [.text(text)] }
         var result: [OASIS.XLIFF.Inline] = []
-        var runStart = scalars.startIndex
-        var index = scalars.startIndex
-        while index < scalars.endIndex {
-            let scalar = scalars[index]
-            let next = scalars.index(after: index)
-            if !production(scalar) {
-                if runStart < index {
-                    result.append(.text(String(scalars[runStart..<index])))
-                }
-                result.append(.codePoint(OASIS.XLIFF.CodePoint(scalar.value)))
-                runStart = next
+        var rest = scalars[...]
+        while !rest.isEmpty {
+            let run = rest.prefix(while: production)
+            if !run.isEmpty {
+                result.append(.text(String(run)))
             }
-            index = next
-        }
-        if runStart == scalars.startIndex, !text.isEmpty {
-            result.append(.text(text))
-        } else if runStart < scalars.endIndex {
-            result.append(.text(String(scalars[runStart...])))
+            rest = rest.drop(while: production)
+            if let scalar = rest.popFirst() {
+                result.append(.codePoint(OASIS.XLIFF.CodePoint(scalar.value)))
+            }
         }
         return result
     }

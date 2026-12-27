@@ -21,8 +21,8 @@ extension OASIS.XLIFF.Writer {
             "xliff",
             attributes: attributes,
             namespaces: [W3C.XML.Namespace(uri: OASIS.XLIFF.Namespace.core)] + Self.prefixed(document.extensions.namespaces),
-            children: document.files.map { file($0, depth: 1) },
-            depth: 0
+            children: document.files.map { file($0, line: "\n  ") },
+            line: "\n"
         )
         return W3C.XML.Document(
             declaration: W3C.XML.Declaration(version: .v1_0, encoding: "UTF-8"),
@@ -44,15 +44,16 @@ extension OASIS.XLIFF.Writer {
         attributes: Attributes,
         namespaces: [W3C.XML.Namespace],
         children: [W3C.XML.Element],
-        depth: Int
+        line: String
     ) -> W3C.XML.Element {
+        let inner = W3C.XML.Content.text(line + "  ")
         var content: [W3C.XML.Content] = []
         for child in children {
-            content.append(.text("\n" + String(repeating: "  ", count: depth + 1)))
+            content.append(inner)
             content.append(.element(child))
         }
         if !children.isEmpty {
-            content.append(.text("\n" + String(repeating: "  ", count: depth)))
+            content.append(.text(line))
         }
         return W3C.XML.Element(
             name: W3C.XML.Name(local: name),
@@ -62,7 +63,7 @@ extension OASIS.XLIFF.Writer {
         )
     }
 
-    func file(_ file: OASIS.XLIFF.File, depth: Int) -> W3C.XML.Element {
+    func file(_ file: OASIS.XLIFF.File, line: String) -> W3C.XML.Element {
         var attributes = Attributes()
         attributes.add("id", file.id)
         attributes.add("canResegment", file.canResegment)
@@ -88,26 +89,26 @@ extension OASIS.XLIFF.Writer {
         }
         children += file.extensions.elements
         if !file.notes.isEmpty {
-            children.append(notes(file.notes, depth: depth + 1))
+            children.append(notes(file.notes, line: line + "  "))
         }
-        children += file.nodes.map { node($0, depth: depth + 1) }
+        children += file.nodes.map { node($0, line: line + "  ") }
         return structure(
             "file",
             attributes: attributes,
             namespaces: Self.prefixed(file.extensions.namespaces),
             children: children,
-            depth: depth
+            line: line
         )
     }
 
-    func node(_ node: OASIS.XLIFF.Node, depth: Int) -> W3C.XML.Element {
+    func node(_ node: OASIS.XLIFF.Node, line: String) -> W3C.XML.Element {
         switch node {
-        case .unit(let unit): self.unit(unit, depth: depth)
-        case .group(let group): self.group(group, depth: depth)
+        case .unit(let unit): self.unit(unit, line: line)
+        case .group(let group): self.group(group, line: line)
         }
     }
 
-    func group(_ group: OASIS.XLIFF.Group, depth: Int) -> W3C.XML.Element {
+    func group(_ group: OASIS.XLIFF.Group, line: String) -> W3C.XML.Element {
         var attributes = Attributes()
         attributes.add("id", group.id)
         attributes.add("name", group.name)
@@ -121,19 +122,19 @@ extension OASIS.XLIFF.Writer {
         attributes.list += group.extensions.attributes
         var children = group.extensions.elements
         if !group.notes.isEmpty {
-            children.append(notes(group.notes, depth: depth + 1))
+            children.append(notes(group.notes, line: line + "  "))
         }
-        children += group.nodes.map { node($0, depth: depth + 1) }
+        children += group.nodes.map { node($0, line: line + "  ") }
         return structure(
             "group",
             attributes: attributes,
             namespaces: Self.prefixed(group.extensions.namespaces),
             children: children,
-            depth: depth
+            line: line
         )
     }
 
-    func unit(_ unit: OASIS.XLIFF.Unit, depth: Int) -> W3C.XML.Element {
+    func unit(_ unit: OASIS.XLIFF.Unit, line: String) -> W3C.XML.Element {
         var attributes = Attributes()
         attributes.add("id", unit.id)
         attributes.add("name", unit.name)
@@ -147,7 +148,7 @@ extension OASIS.XLIFF.Writer {
         attributes.list += unit.extensions.attributes
         var children = unit.extensions.elements
         if !unit.notes.isEmpty {
-            children.append(notes(unit.notes, depth: depth + 1))
+            children.append(notes(unit.notes, line: line + "  "))
         }
         if !unit.originalData.isEmpty {
             children.append(
@@ -156,7 +157,7 @@ extension OASIS.XLIFF.Writer {
                     attributes: Attributes(),
                     namespaces: [],
                     children: unit.originalData.map(data),
-                    depth: depth + 1
+                    line: line + "  "
                 )
             )
         }
@@ -175,7 +176,7 @@ extension OASIS.XLIFF.Writer {
                         namespaces: segment.namespaces,
                         source: segment.source,
                         target: segment.target,
-                        depth: depth + 1
+                        line: line + "  "
                     )
                 )
 
@@ -189,7 +190,7 @@ extension OASIS.XLIFF.Writer {
                         namespaces: ignorable.namespaces,
                         source: ignorable.source,
                         target: ignorable.target,
-                        depth: depth + 1
+                        line: line + "  "
                     )
                 )
             }
@@ -199,11 +200,11 @@ extension OASIS.XLIFF.Writer {
             attributes: attributes,
             namespaces: Self.prefixed(unit.extensions.namespaces),
             children: children,
-            depth: depth
+            line: line
         )
     }
 
-    func notes(_ notes: [OASIS.XLIFF.Note], depth: Int) -> W3C.XML.Element {
+    func notes(_ notes: [OASIS.XLIFF.Note], line: String) -> W3C.XML.Element {
         structure(
             "notes",
             attributes: Attributes(),
@@ -222,7 +223,7 @@ extension OASIS.XLIFF.Writer {
                     namespaces: Self.prefixed(note.extensions.namespaces)
                 )
             },
-            depth: depth
+            line: line
         )
     }
 
@@ -245,7 +246,7 @@ extension OASIS.XLIFF.Writer {
         namespaces: [W3C.XML.Namespace],
         source: OASIS.XLIFF.Source,
         target: OASIS.XLIFF.Target?,
-        depth: Int
+        line: String
     ) -> W3C.XML.Element {
         var sourceAttributes = Attributes()
         sourceAttributes.add(xml: "lang", source.language?.value)
@@ -277,7 +278,7 @@ extension OASIS.XLIFF.Writer {
             attributes: attributes,
             namespaces: Self.prefixed(namespaces),
             children: children,
-            depth: depth
+            line: line
         )
     }
 }

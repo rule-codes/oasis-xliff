@@ -12,7 +12,8 @@ extension OASIS.XLIFF.Reader {
             switch item {
             case .text(let text), .cdata(let text):
                 if case .text(let previous) = result.last {
-                    result[result.index(before: result.endIndex)] = .text(previous + text)
+                    _ = result.popLast()
+                    result.append(.text(previous + text))
                 } else {
                     result.append(.text(text))
                 }

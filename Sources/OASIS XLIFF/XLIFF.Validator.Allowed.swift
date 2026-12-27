@@ -7,7 +7,5 @@ extension OASIS.XLIFF.Validator {
         case annotation
 
         case code
-
-        case none
     }
 }

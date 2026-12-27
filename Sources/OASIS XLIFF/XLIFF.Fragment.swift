@@ -25,7 +25,6 @@ extension OASIS.XLIFF {
                 }
                 selectors.append(selector)
             }
-            guard !selectors.isEmpty else { throw .invalidFragment(text) }
             let prefixes = selectors.map { $0.prefix ?? "" }
             guard Set(prefixes).count == prefixes.count else { throw .invalidFragment(text) }
             let structural = ["f", "g", "u"]

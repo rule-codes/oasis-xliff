@@ -106,8 +106,7 @@ extension OASIS.XLIFF.Validator {
 
     static func element(_ inline: OASIS.XLIFF.Inline) -> String? {
         switch inline {
-        case .text: nil
-        case .codePoint: "cp"
+        case .text, .codePoint: nil
         case .standalone: "ph"
         case .spanning: "pc"
         case .start: "sc"

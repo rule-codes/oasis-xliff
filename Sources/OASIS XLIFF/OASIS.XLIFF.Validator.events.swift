@@ -19,8 +19,9 @@ extension OASIS.XLIFF.Validator {
                 result.append(Event(key: "sc " + code.id.value, id: code.id, reorder: code.canReorder ?? .yes))
 
             case .end(let code):
-                guard let id = code.startReference ?? code.id else { break }
-                result.append(Event(key: "ec " + id.value, id: id, reorder: code.canReorder ?? .yes))
+                if let id = code.startReference ?? code.id {
+                    result.append(Event(key: "ec " + id.value, id: id, reorder: code.canReorder ?? .yes))
+                }
 
             case .annotation(let annotation):
                 result += events(annotation.content)
@@ -54,7 +55,12 @@ extension OASIS.XLIFF.Validator {
     }
 
     static func holds(_ run: [String], in keys: [String]) -> Bool {
-        keys.indices.contains { keys[$0...].starts(with: run) }
+        var rest = keys[...]
+        while !rest.isEmpty {
+            if rest.starts(with: run) { return true }
+            rest = rest.dropFirst()
+        }
+        return false
     }
 
     func hints(_ unit: OASIS.XLIFF.Unit) throws(OASIS.XLIFF.Error) {
@@ -72,11 +78,13 @@ extension OASIS.XLIFF.Validator {
             let keys = Self.events(target.content).map({ $0.key })
             for sequence in Self.sequences(Self.events(part.source.content)) {
                 let expected = sequence.map({ $0.key })
-                guard Self.holds(expected, in: keys) else { throw .nonReorderableSequence(sequence[0].id) }
+                if let first = sequence.first, !Self.holds(expected, in: keys) {
+                    throw .nonReorderableSequence(first.id)
+                }
             }
             let present = Set(Self.flattened(target.content).compactMap(Self.removal))
             for item in Self.flattened(part.source.content) {
-                guard let key = Self.removal(item), Self.canDelete(item) == false else { continue }
+                guard Self.canDelete(item) == false, let key = Self.removal(item) else { continue }
                 guard present.contains(key) else { throw .missingNonRemovableCode(key.id) }
             }
         }

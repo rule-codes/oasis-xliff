@@ -27,10 +27,6 @@ extension OASIS.XLIFF.Validator {
             throw .unexpectedElement(element.name.qualified, in: "xliff")
         }
         try attributes(document.extensions, on: "xliff", scope: scope, allowed: .any)
-        let hasTarget = document.units.contains { unit in unit.parts.contains { $0.target != nil } }
-        if hasTarget, document.targetLanguage == nil {
-            throw .missingTargetLanguage
-        }
         var files: Set<OASIS.XLIFF.Identifier> = []
         for file in document.files {
             try identifier(file.id, on: "file")
@@ -171,9 +167,6 @@ extension OASIS.XLIFF.Validator {
 
             case (.code, let uri?):
                 permitted = OASIS.XLIFF.Namespace.codeAttributes.contains(uri)
-
-            case (.none, _):
-                permitted = false
             }
             guard permitted else {
                 throw .unexpectedAttribute(attribute.name.qualified, on: element)
@@ -193,7 +186,7 @@ extension OASIS.XLIFF.Validator {
             case .group: "group"
             case .unit: "unit"
             }
-        var counts: [String: Int] = [:]
+        var present: Set<String> = []
         var identifiers: Set<String> = []
         for element in extensions.elements {
             let elementScope = scope.adding(element.namespaces)
@@ -201,12 +194,10 @@ extension OASIS.XLIFF.Validator {
                 throw .unexpectedElement(element.name.qualified, in: name)
             }
             if let allowed = modules[namespace] {
-                guard let limit = allowed[element.name.local] else {
+                guard let occurrence = allowed[element.name.local] else {
                     throw .unexpectedElement(element.name.qualified, in: name)
                 }
-                let key = namespace.value + " " + element.name.local
-                counts[key, default: 0] += 1
-                if let limit, let count = counts[key], count > limit {
+                if occurrence == .once, !present.insert(namespace.value + " " + element.name.local).inserted {
                     throw .unexpectedElement(element.name.qualified, in: name)
                 }
             } else {

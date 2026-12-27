@@ -21,10 +21,9 @@ extension OASIS.XLIFF.Reader {
             throw .invalidValue(versionValue, attribute: "version", on: "xliff")
         }
         let sourceValue = try attributes.required("srcLang")
-        guard let sourceLanguage = try attributes.language(sourceValue, attribute: "srcLang") else {
-            throw .missingAttribute("srcLang", on: "xliff")
-        }
-        let targetLanguage = try attributes.language(attributes.string("trgLang"), attribute: "trgLang")
+        let sourceLanguage = try attributes.language(sourceValue, attribute: "srcLang")
+        let targetLanguage: IETF.BCP.`47`.Tag? =
+            if let value = attributes.string("trgLang") { try attributes.language(value, attribute: "trgLang") } else { nil }
         let space = try attributes.space()
         let language = try attributes.xmlLanguage()
         let extensions = try attributes.extensions(Self.declarations(root))
@@ -151,7 +150,8 @@ extension OASIS.XLIFF.Reader {
 
             case .text(let text), .cdata(let text):
                 if case .text(let previous) = content.last {
-                    content[content.index(before: content.endIndex)] = .text(previous + text)
+                    _ = content.popLast()
+                    content.append(.text(previous + text))
                 } else {
                     content.append(.text(text))
                 }

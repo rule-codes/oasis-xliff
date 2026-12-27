@@ -100,8 +100,7 @@ extension OASIS.XLIFF.Reader.Attributes {
         return result
     }
 
-    mutating func language(_ value: String?, attribute name: String) throws(OASIS.XLIFF.Error) -> IETF.BCP.`47`.Tag? {
-        guard let value else { return nil }
+    func language(_ value: String, attribute name: String) throws(OASIS.XLIFF.Error) -> IETF.BCP.`47`.Tag {
         do {
             return try IETF.BCP.`47`.Tag(value)
         } catch {
@@ -118,7 +117,8 @@ extension OASIS.XLIFF.Reader.Attributes {
     }
 
     mutating func xmlLanguage() throws(OASIS.XLIFF.Error) -> IETF.BCP.`47`.Tag? {
-        try language(xml.removeValue(forKey: "lang"), attribute: "xml:lang")
+        guard let value = xml.removeValue(forKey: "lang") else { return nil }
+        return try language(value, attribute: "xml:lang")
     }
 
     func finish() throws(OASIS.XLIFF.Error) {

@@ -86,24 +86,25 @@ extension OASIS.XLIFF.Validator {
                 }
             }
         }
-        var targets: [OASIS.XLIFF.Identifier: Int] = [:]
+        var isSingleTarget: [OASIS.XLIFF.Identifier: Bool] = [:]
         for part in unit.parts {
             for item in Self.flattened(part.target?.content ?? []) {
                 if let (id, _) = Self.identity(item) {
-                    targets[id, default: 0] += 1
+                    isSingleTarget[id] = isSingleTarget[id] == nil
                 }
             }
         }
         for part in unit.parts {
             guard let target = part.target else { continue }
-            var siblings: [Sibling: Int] = [:]
+            var isSingleSibling: [Sibling: Bool] = [:]
             for (id, element) in Self.flattened(part.source.content).compactMap(Self.identity) {
-                siblings[Sibling(id: id, element: element), default: 0] += 1
+                let sibling = Sibling(id: id, element: element)
+                isSingleSibling[sibling] = isSingleSibling[sibling] == nil
             }
             for item in Self.flattened(target.content) {
                 guard let (id, element) = Self.identity(item) else { continue }
-                let corresponding = siblings[Sibling(id: id, element: element)] == 1
-                guard targets[id] == 1, corresponding || !sources.contains(id) else {
+                let corresponding = isSingleSibling[Sibling(id: id, element: element)] == true
+                guard isSingleTarget[id] == true, corresponding || !sources.contains(id) else {
                     throw .duplicateIdentifier(id, element: element)
                 }
             }
@@ -195,7 +196,7 @@ extension OASIS.XLIFF.Validator {
         var taken: Set<UInt> = []
         for (index, part) in unit.parts.enumerated() {
             let position = part.target?.order ?? UInt(index + 1)
-            guard (1...UInt(unit.parts.count)).contains(position), taken.insert(position).inserted else {
+            guard position >= 1, position <= UInt(unit.parts.count), taken.insert(position).inserted else {
                 throw .invalidOrder(position, unit: unit.id)
             }
         }
