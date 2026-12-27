@@ -17,9 +17,8 @@ extension OASIS.XLIFF.CodePoint {
     }
 
     var isEncodable: Bool {
-        guard value <= 0x10FFFF else { return false }
-        if (0x7F...0x84).contains(value) || (0x86...0x9F).contains(value) { return true }
-        guard let scalar else { return true }
+        if (0x7F...0x84).contains(value) || (0x86...0x9F).contains(value) || (0xD800...0xDFFF).contains(value) { return true }
+        guard let scalar else { return false }
         return !W3C.XML.isChar(scalar)
     }
 

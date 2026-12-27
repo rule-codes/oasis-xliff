@@ -86,6 +86,27 @@ extension `XLIFF.Document Tests` {
             (#"<mrk id="1" type="mtc:match" ref="r">A</mrk>"#, .unexpectedAttribute("ref", on: "mrk")),
             (##"<mrk id="1" type="comment" ref="#n=9">A</mrk>"##, .unknownReference("9", attribute: "ref")),
             (#"<mrk id="1" type="comment">A</mrk>"#, .invalidCommentAnnotation("1")),
+            (#"<cp hex="0001" xml:lang="en"/>"#, .unexpectedAttribute("xml:lang", on: "cp")),
+            (#"<cp hex="0001">x</cp>"#, .unexpectedText(in: "cp")),
+            (#"<sc id="1" isolated="yes">x</sc>"#, .unexpectedText(in: "sc")),
+            (#"<ec id="1" isolated="yes">x</ec>"#, .unexpectedText(in: "ec")),
+            (#"<sm id="1">x</sm><em startRef="1"/>"#, .unexpectedText(in: "sm")),
+            (#"<sm id="1"/><em startRef="1">x</em>"#, .unexpectedText(in: "em")),
+            (#"<sm id="1"/><em startRef="1" id="2"/>"#, .unexpectedAttribute("id", on: "em")),
+            (#"<pc id="1" subFlowsStart="u" subFlowsEnd="v"/>"#, .unknownReference("v", attribute: "subFlowsEnd")),
+            (#"<sc id="1" isolated="yes" dataRef="d"/>"#, .unknownReference("d", attribute: "dataRef")),
+            (#"<sc id="1" isolated="yes" subFlows="v"/>"#, .unknownReference("v", attribute: "subFlows")),
+            (#"<ec id="1" isolated="yes" dataRef="d"/>"#, .unknownReference("d", attribute: "dataRef")),
+            (#"<ec id="1" isolated="yes" subFlows="v"/>"#, .unknownReference("v", attribute: "subFlows")),
+            (#"<ph id="1" copyOf="a b"/>"#, .invalidValue("a b", attribute: "id", on: "copyOf")),
+            (#"<ec id="1" startRef="a b"/>"#, .invalidValue("a b", attribute: "id", on: "ec")),
+            (#"<em startRef="a b"/>"#, .invalidValue("a b", attribute: "id", on: "em")),
+            (#"<mrk id="a b">A</mrk>"#, .invalidValue("a b", attribute: "id", on: "mrk")),
+            (#"<mrk id="1" xml:lang="en">A</mrk>"#, .unexpectedAttribute("xml:lang", on: "mrk")),
+            (#"<sc id="1" isolated="yes" subType="my:b"/>"#, .subTypeWithoutType("1")),
+            (#"<ec id="1" isolated="yes" subType="my:b"/>"#, .subTypeWithoutType("1")),
+            (#"<pc id="1"><ph id="2" subType="my:b"/></pc>"#, .subTypeWithoutType("2")),
+            (#"<mrk id="1"><ph id="2" subType="my:b"/></mrk>"#, .subTypeWithoutType("2")),
             (#"<cp hex="110000"/>"#, .invalidValue("110000", attribute: "hex", on: "cp")),
             (#"<cp hex="0041"/>"#, .invalidValue("0041", attribute: "hex", on: "cp")),
             (#"<cp hex="0085"/>"#, .invalidValue("0085", attribute: "hex", on: "cp")),
@@ -145,6 +166,13 @@ extension `XLIFF.Document Tests` {
 
     @Test(
         arguments: [
+            (#"<unit id="u"><notes xml:lang="en"><note/></notes>"#, .unexpectedAttribute("xml:lang", on: "notes")),
+            (#"<unit id="u"><notes><note id="a b"/></notes>"#, .invalidValue("a b", attribute: "id", on: "note")),
+            (#"<unit id="u"><originalData xml:lang="en"><data id="d"/></originalData>"#, .unexpectedAttribute("xml:lang", on: "originalData")),
+            (#"<unit id="u"><originalData><data id="d" xml:lang="en"/></originalData>"#, .unexpectedAttribute("xml:lang", on: "data")),
+            (#"<unit id="u"><originalData><data id="a b"/></originalData>"#, .invalidValue("a b", attribute: "id", on: "data")),
+            (#"<unit id="u"><originalData><data id="d"><cp hex="0041"/></data></originalData>"#, .invalidValue("0041", attribute: "hex", on: "cp")),
+            (#"<unit id="u"><ignorable translate="no"><source/></ignorable>"#, .unexpectedAttribute("translate", on: "ignorable")),
             (#"<unit id="u" type="menu">"#, .invalidValue("menu", attribute: "type", on: "unit")),
             (#"<unit id="u" type="xlf:menu">"#, .invalidValue("xlf:menu", attribute: "type", on: "unit")),
             (
@@ -298,5 +326,24 @@ extension `XLIFF.Document Tests` {
             namespaces: [W3C.XML.Namespace(prefix: "y", uri: "urn:y")]
         )
         #expect(document.files[0].skeleton?.content == [.text("a<b>d"), .element(element), .text("e")])
+    }
+
+    @Test
+    func `an extension element takes along each namespace that it, its attributes and its children use`() throws {
+        let document = try `XLIFF.Document Tests`.parse(
+            """
+            <x:xliff xmlns:x="\(`XLIFF.Document Tests`.core)" xmlns="urn:default" xmlns:a="urn:a" xmlns:b="urn:b" \
+            xmlns:c="urn:c" xmlns:unused="urn:unused" version="2.1" srcLang="en"><x:file id="f">\
+            <a:e b:k="1"><c:i/><d/></a:e>\
+            <x:unit id="u"><x:segment><x:source>A</x:source></x:segment></x:unit></x:file></x:xliff>
+            """
+        )
+        let element = try #require(document.files[0].extensions.elements.first)
+        #expect(
+            element.namespaces == [
+                W3C.XML.Namespace(uri: "urn:default"), W3C.XML.Namespace(prefix: "a", uri: "urn:a"),
+                W3C.XML.Namespace(prefix: "b", uri: "urn:b"), W3C.XML.Namespace(prefix: "c", uri: "urn:c"),
+            ]
+        )
     }
 }

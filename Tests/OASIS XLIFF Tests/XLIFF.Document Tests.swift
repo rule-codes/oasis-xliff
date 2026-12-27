@@ -496,6 +496,9 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
         #expect(throws: OASIS.XLIFF.Error.invalidFragment("#u=1/f=1")) { try OASIS.XLIFF.Fragment(parsing: "#u=1/f=1") }
         #expect(throws: OASIS.XLIFF.Error.invalidFragment("#n=1/u=1")) { try OASIS.XLIFF.Fragment(parsing: "#n=1/u=1") }
         #expect(throws: OASIS.XLIFF.Error.invalidFragment("#x=1")) { try OASIS.XLIFF.Fragment(parsing: "#x=1") }
+        for text in ["#u=1/u=2", "#n=1/n=2", "#a/b", "#", "#/", "#u="] {
+            #expect(throws: OASIS.XLIFF.Error.invalidFragment(text)) { try OASIS.XLIFF.Fragment(parsing: text) }
+        }
         #expect(try OASIS.XLIFF.Fragment(parsing: "#f=f1/tbx=t1").selector("tbx") == "t1")
         #expect(throws: OASIS.XLIFF.Error.invalidFragment("n=1")) { try OASIS.XLIFF.Fragment(parsing: "n=1") }
     }
