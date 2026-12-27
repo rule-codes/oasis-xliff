@@ -81,6 +81,7 @@ extension `XLIFF.Document Tests` {
             (#"<ph id="1" type="fmt" subType="m y:b"/>"#, .invalidValue("m y:b", attribute: "subType", on: "ph")),
             (#"<ph id="1" type="fmt" subType="my:b c"/>"#, .invalidValue("my:b c", attribute: "subType", on: "ph")),
             (#"<ph id="1" type="fmt" subType="xlf:var"/>"#, .typeMismatch("1")),
+            (#"<ph id="1" type="ui" subType="xlf:b"/>"#, .typeMismatch("1")),
             (#"<ph id="1" type="fmt" subType="xlf:x"/>"#, .invalidValue("xlf:x", attribute: "subType", on: "ph")),
             (#"<mrk id="1" type="mine">A</mrk>"#, .invalidValue("mine", attribute: "type", on: "mrk")),
             (#"<mrk id="1" type="mtc:match" ref="r">A</mrk>"#, .unexpectedAttribute("ref", on: "mrk")),

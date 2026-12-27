@@ -174,4 +174,9 @@ extension `XLIFF.Document Tests` {
                 """
         )
     }
+
+    @Test
+    func `a character XML cannot hold is written as cp, also from text put together by hand`() throws {
+        #expect(try `XLIFF.Document Tests`.written([.text("a\u{1}b")]) == #"a<cp hex="0001"/>b"#)
+    }
 }

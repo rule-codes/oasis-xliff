@@ -134,6 +134,17 @@ extension `XLIFF.Document Tests` {
     }
 
     @Test
+    func `a run that a free code ends in the source is kept in the target`() {
+        let codes: [OASIS.XLIFF.Inline] = [
+            `XLIFF.Document Tests`.placeholder("1", .firstNo), `XLIFF.Document Tests`.placeholder("2", .no),
+            `XLIFF.Document Tests`.placeholder("3"), `XLIFF.Document Tests`.placeholder("4", .firstNo),
+        ]
+        #expect(throws: OASIS.XLIFF.Error.nonReorderableSequence("1")) {
+            try `XLIFF.Document Tests`.validate(source: codes, target: [codes[0], codes[3], codes[1]])
+        }
+    }
+
+    @Test
     func `the start and the end of a pair count as codes that may not be reordered`() throws {
         let start = OASIS.XLIFF.Inline.start(
             OASIS.XLIFF.Code.Start(id: "1", canCopy: false, canDelete: false, canReorder: .firstNo)

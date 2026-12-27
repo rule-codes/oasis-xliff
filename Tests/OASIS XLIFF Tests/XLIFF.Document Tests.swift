@@ -128,6 +128,18 @@ extension `XLIFF.Document Tests`.Test.Unit {
     }
 
     @Test
+    func `the units of a document are those of its files and of every group in them, in order`() throws {
+        func unit(_ id: String) -> String { #"<unit id="\#(id)"><segment><source>A</source><target>\#(id)</target></segment></unit>"# }
+        let document = try `XLIFF.Document Tests`.parse(
+            `XLIFF.Document Tests`.document(
+                #"\#(unit("1"))<group id="g">\#(unit("2"))<group id="h">\#(unit("3"))</group></group>\#(unit("4"))"#
+            )
+        )
+        #expect(document.units.map(\.id) == ["1", "2", "3", "4"])
+        #expect(document.target(of: "3") == "3")
+    }
+
+    @Test
     func `inline codes are read into typed values and written back`() throws {
         let text = `XLIFF.Document Tests`.document(
             """
