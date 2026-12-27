@@ -32,16 +32,22 @@ extension OASIS.XLIFF.Inline {
         let scalars = text.unicodeScalars
         guard !scalars.allSatisfy(production) else { return text.isEmpty ? [] : [.text(text)] }
         var result: [OASIS.XLIFF.Inline] = []
-        var rest = scalars[...]
-        while !rest.isEmpty {
-            let run = rest.prefix(while: production)
-            if !run.isEmpty {
-                result.append(.text(String(run)))
-            }
-            rest = rest.drop(while: production)
-            if let scalar = rest.popFirst() {
+        var runStart = scalars.startIndex
+        var index = scalars.startIndex
+        while index < scalars.endIndex {
+            let scalar = scalars[index]
+            let next = scalars.index(after: index)
+            if !production(scalar) {
+                if runStart < index {
+                    result.append(.text(String(scalars[runStart..<index])))
+                }
                 result.append(.codePoint(OASIS.XLIFF.CodePoint(scalar.value)))
+                runStart = next
             }
+            index = next
+        }
+        if runStart < scalars.endIndex {
+            result.append(.text(String(scalars[runStart...])))
         }
         return result
     }

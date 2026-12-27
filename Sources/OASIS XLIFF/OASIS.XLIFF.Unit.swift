@@ -50,15 +50,15 @@ extension OASIS.XLIFF.Unit {
 
     public var targetText: String? {
         var result = ""
-        var ordered: [Int: Part] = [:]
-        for (index, part) in parts.enumerated() {
-            ordered[part.targetPosition(at: index)] = part
+        var last: [Int: Int] = [:]
+        for index in parts.indices {
+            last[parts[index].targetPosition(at: index)] = index
         }
         for position in parts.indices {
-            guard let part = ordered[position] else {
+            guard let index = last[position], parts.indices.contains(index) else {
                 return nil
             }
-            switch part {
+            switch parts[index] {
             case .segment(let segment):
                 guard let target = segment.target else { return nil }
                 result += target.text
