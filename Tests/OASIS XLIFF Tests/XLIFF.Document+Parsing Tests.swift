@@ -18,8 +18,8 @@ extension `XLIFF.Document Tests` {
         try document.validate()
     }
 
-    static func foreign(_ prefix: String?, _ local: String = "x") -> W3C.XML.Element {
-        W3C.XML.Element(name: W3C.XML.Name(local: local, prefix: prefix))
+    static func foreign(_ name: W3C.XML.Name) -> W3C.XML.Element {
+        W3C.XML.Element(name: name)
     }
 }
 
@@ -223,11 +223,11 @@ extension `XLIFF.Document Tests` {
     @Test
     func `a prefix no element declares is refused on an element and on an attribute`() {
         #expect(throws: OASIS.XLIFF.Error.undeclaredPrefix("y")) {
-            try `XLIFF.Document Tests`.validate { $0.files[0].extensions.elements = [`XLIFF.Document Tests`.foreign("y")] }
+            try `XLIFF.Document Tests`.validate { $0.files[0].extensions.elements = [`XLIFF.Document Tests`.foreign("y:x")] }
         }
         #expect(throws: OASIS.XLIFF.Error.undeclaredPrefix("y")) {
             try `XLIFF.Document Tests`.validate {
-                $0.files[0].extensions.attributes = [W3C.XML.Attribute(name: W3C.XML.Name(local: "a", prefix: "y"), value: "")]
+                $0.files[0].extensions.attributes = [W3C.XML.Attribute(name: "y:a", value: "")]
             }
         }
     }
@@ -235,7 +235,7 @@ extension `XLIFF.Document Tests` {
     @Test
     func `an extension stands only where XLIFF lets it and never in the core namespace`() {
         let y = [W3C.XML.Namespace(prefix: "y", uri: "urn:y")]
-        let element = OASIS.XLIFF.Extensions(namespaces: y, elements: [`XLIFF.Document Tests`.foreign("y")])
+        let element = OASIS.XLIFF.Extensions(namespaces: y, elements: [`XLIFF.Document Tests`.foreign("y:x")])
         #expect(throws: OASIS.XLIFF.Error.unexpectedElement("y:x", in: "xliff")) {
             try `XLIFF.Document Tests`.validate { $0.extensions = element }
         }
@@ -252,14 +252,14 @@ extension `XLIFF.Document Tests` {
             try `XLIFF.Document Tests`.validate(source: [.annotation(OASIS.XLIFF.Annotation(id: "1", extensions: element))])
         }
         #expect(throws: OASIS.XLIFF.Error.unexpectedElement("x", in: "file")) {
-            try `XLIFF.Document Tests`.validate { $0.files[0].extensions.elements = [`XLIFF.Document Tests`.foreign(nil)] }
+            try `XLIFF.Document Tests`.validate { $0.files[0].extensions.elements = [`XLIFF.Document Tests`.foreign("x")] }
         }
         let bound = W3C.XML.Namespace(prefix: "x", uri: "urn:oasis:names:tc:xliff:document:2.0")
         #expect(throws: OASIS.XLIFF.Error.unexpectedElement("x:x", in: "file")) {
             try `XLIFF.Document Tests`.validate {
                 $0.files[0].extensions = OASIS.XLIFF.Extensions(
                     namespaces: [bound],
-                    elements: [`XLIFF.Document Tests`.foreign("x")]
+                    elements: [`XLIFF.Document Tests`.foreign("x:x")]
                 )
             }
         }
@@ -267,13 +267,13 @@ extension `XLIFF.Document Tests` {
             try `XLIFF.Document Tests`.validate {
                 $0.files[0].skeleton = OASIS.XLIFF.Skeleton(
                     namespaces: [bound],
-                    content: [.element(`XLIFF.Document Tests`.foreign("x"))]
+                    content: [.element(`XLIFF.Document Tests`.foreign("x:x"))]
                 )
             }
         }
         #expect(throws: OASIS.XLIFF.Error.unexpectedAttribute("a", on: "file")) {
             try `XLIFF.Document Tests`.validate {
-                $0.files[0].extensions.attributes = [W3C.XML.Attribute(name: W3C.XML.Name(local: "a"), value: "")]
+                $0.files[0].extensions.attributes = [W3C.XML.Attribute(name: "a", value: "")]
             }
         }
     }
@@ -323,7 +323,7 @@ extension `XLIFF.Document Tests` {
             """
         )
         let element = W3C.XML.Element(
-            name: W3C.XML.Name(local: "x", prefix: "y"),
+            name: "y:x",
             namespaces: [W3C.XML.Namespace(prefix: "y", uri: "urn:y")]
         )
         #expect(document.files[0].skeleton?.content == [.text("a<b>d"), .element(element), .text("e")])

@@ -55,7 +55,7 @@ extension `XLIFF.Document Tests`.Test.Unit {
             target: IETF.BCP.`47`.Tag("nl"),
             units: [OASIS.XLIFF.Unit(id: "browse", source: "Browse", target: "Bladeren")]
         )
-        let text = String(decoding: document.bytes, as: UTF8.self)
+        let text = String(decoding: try document.bytes, as: UTF8.self)
         #expect(
             text == """
                 <?xml version="1.0" encoding="UTF-8"?><xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" \
@@ -356,7 +356,7 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
             target: IETF.BCP.`47`.Tag("nl"),
             units: [OASIS.XLIFF.Unit(id: "u", source: "Ctrl+C=\u{3}")]
         )
-        let text = String(decoding: document.bytes, as: UTF8.self)
+        let text = String(decoding: try document.bytes, as: UTF8.self)
         #expect(text.contains(#"<source>Ctrl+C=<cp hex="0003"/></source>"#))
         let read = try OASIS.XLIFF.Document(parsing: document.bytes)
         #expect(read.units[0].sourceText == "Ctrl+C=\u{3}")
@@ -386,7 +386,7 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
                 target: false
             )
         )
-        let text = String(decoding: document.bytes, as: UTF8.self)
+        let text = String(decoding: try document.bytes, as: UTF8.self)
         #expect(text.contains(#"<unit id="u" translate="yes">"#))
         #expect(text.contains(#"<segment state="initial">"#))
     }
@@ -473,8 +473,8 @@ extension `XLIFF.Document Tests`.Test.`Edge Case` {
         )
         #expect(
             document.units[0].extensions.attributes == [
-                W3C.XML.Attribute(name: W3C.XML.Name(local: "base", prefix: "xml"), value: "urn:b"),
-                W3C.XML.Attribute(name: W3C.XML.Name(local: "id", prefix: "xml"), value: "x"),
+                W3C.XML.Attribute(name: "xml:base", value: "urn:b"),
+                W3C.XML.Attribute(name: "xml:id", value: "x"),
             ]
         )
         #expect(try OASIS.XLIFF.Document(parsing: document.bytes) == document)

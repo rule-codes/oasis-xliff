@@ -60,7 +60,11 @@
         func `OASIS.XLIFF.Document.bytes measured`() throws {
             let document = try Self.document()
             Self.record("OASIS.XLIFF.Document.bytes", expected: 35) {
-                Benchmark.consume(document.bytes)
+                do throws(W3C.XML.Encode.Error) {
+                    Benchmark.consume(try document.bytes)
+                } catch {
+                    Issue.record(error)
+                }
             }
         }
 

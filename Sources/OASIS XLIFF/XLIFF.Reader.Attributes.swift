@@ -10,7 +10,7 @@ extension OASIS.XLIFF.Reader {
 
         var core: [String: String]
 
-        var xml: [String: String]
+        var xml: [String: W3C.XML.Attribute]
 
         var foreign: [W3C.XML.Attribute]
 
@@ -25,7 +25,7 @@ extension OASIS.XLIFF.Reader {
                     core[attribute.name.local] = attribute.value
 
                 case OASIS.XLIFF.Namespace.xml:
-                    xml[attribute.name.local] = attribute.value
+                    xml[attribute.name.local] = attribute
 
                 case OASIS.XLIFF.Namespace.core:
                     throw .unexpectedAttribute(attribute.name.qualified, on: self.element)
@@ -109,7 +109,7 @@ extension OASIS.XLIFF.Reader.Attributes {
     }
 
     mutating func space() throws(OASIS.XLIFF.Error) -> OASIS.XLIFF.Space? {
-        guard let value = xml.removeValue(forKey: "space") else { return nil }
+        guard let value = xml.removeValue(forKey: "space")?.value else { return nil }
         guard let space = OASIS.XLIFF.Space(rawValue: value) else {
             throw .invalidValue(value, attribute: "xml:space", on: element)
         }
@@ -117,7 +117,7 @@ extension OASIS.XLIFF.Reader.Attributes {
     }
 
     mutating func xmlLanguage() throws(OASIS.XLIFF.Error) -> IETF.BCP.`47`.Tag? {
-        guard let value = xml.removeValue(forKey: "lang") else { return nil }
+        guard let value = xml.removeValue(forKey: "lang")?.value else { return nil }
         return try language(value, attribute: "xml:lang")
     }
 
@@ -137,9 +137,7 @@ extension OASIS.XLIFF.Reader.Attributes {
         if let name = core.keys.min() {
             throw .unexpectedAttribute(name, on: element)
         }
-        var attributes: [W3C.XML.Attribute] = xml.sorted { $0.key < $1.key }.map { key, value in
-            W3C.XML.Attribute(name: W3C.XML.Name(local: key, prefix: "xml"), value: value)
-        }
+        var attributes: [W3C.XML.Attribute] = xml.sorted { $0.key < $1.key }.map(\.value)
         attributes += foreign
         return OASIS.XLIFF.Extensions(namespaces: namespaces, attributes: attributes)
     }

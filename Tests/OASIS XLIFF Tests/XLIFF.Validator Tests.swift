@@ -176,9 +176,9 @@ extension `XLIFF.Document Tests` {
 
     @Test
     func `every structural element checks its identifier, name, type and extension attributes`() {
-        let bare = OASIS.XLIFF.Extensions(attributes: [W3C.XML.Attribute(name: W3C.XML.Name(local: "a"), value: "")])
+        let bare = OASIS.XLIFF.Extensions(attributes: [W3C.XML.Attribute(name: "a", value: "")])
         let bad = OASIS.XLIFF.Extensions(
-            attributes: [W3C.XML.Attribute(name: W3C.XML.Name(local: "id", prefix: "xml"), value: "\u{1}")]
+            attributes: [W3C.XML.Attribute(name: "xml:id", value: "\u{1}")]
         )
         func refuses(_ error: OASIS.XLIFF.Error, _ change: (inout OASIS.XLIFF.Document) -> Void) {
             #expect(throws: error) { try `XLIFF.Document Tests`.validate(change) }

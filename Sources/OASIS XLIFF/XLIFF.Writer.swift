@@ -14,8 +14,8 @@ extension OASIS.XLIFF.Writer {
         attributes.add("version", document.version)
         attributes.add("srcLang", document.sourceLanguage.value)
         attributes.add("trgLang", document.targetLanguage?.value)
-        attributes.add(xml: "lang", document.language?.value)
-        attributes.add(xml: "space", document.space)
+        attributes.add("xml:lang", document.language?.value)
+        attributes.add("xml:space", document.space)
         attributes.list += document.extensions.attributes
         let root = structure(
             "xliff",
@@ -40,7 +40,7 @@ extension OASIS.XLIFF.Writer {
     }
 
     func structure(
-        _ name: String,
+        _ name: W3C.XML.Name,
         attributes: Attributes,
         namespaces: [W3C.XML.Namespace],
         children: [W3C.XML.Element],
@@ -56,7 +56,7 @@ extension OASIS.XLIFF.Writer {
             content.append(.text(line))
         }
         return W3C.XML.Element(
-            name: W3C.XML.Name(local: name),
+            name: name,
             attributes: attributes.list,
             content: content,
             namespaces: namespaces
@@ -71,8 +71,8 @@ extension OASIS.XLIFF.Writer {
         attributes.add("translate", file.translate)
         attributes.add("srcDir", file.sourceDirection)
         attributes.add("trgDir", file.targetDirection)
-        attributes.add(xml: "lang", file.language?.value)
-        attributes.add(xml: "space", file.space)
+        attributes.add("xml:lang", file.language?.value)
+        attributes.add("xml:space", file.space)
         attributes.list += file.extensions.attributes
         var children: [W3C.XML.Element] = []
         if let skeleton = file.skeleton {
@@ -80,7 +80,7 @@ extension OASIS.XLIFF.Writer {
             skeletonAttributes.add("href", skeleton.href?.value)
             children.append(
                 W3C.XML.Element(
-                    name: W3C.XML.Name(local: "skeleton"),
+                    name: "skeleton",
                     attributes: skeletonAttributes.list,
                     content: skeleton.content,
                     namespaces: Self.prefixed(skeleton.namespaces)
@@ -117,8 +117,8 @@ extension OASIS.XLIFF.Writer {
         attributes.add("srcDir", group.sourceDirection)
         attributes.add("trgDir", group.targetDirection)
         attributes.add("type", group.type)
-        attributes.add(xml: "lang", group.language?.value)
-        attributes.add(xml: "space", group.space)
+        attributes.add("xml:lang", group.language?.value)
+        attributes.add("xml:space", group.space)
         attributes.list += group.extensions.attributes
         var children = group.extensions.elements
         if !group.notes.isEmpty {
@@ -143,8 +143,8 @@ extension OASIS.XLIFF.Writer {
         attributes.add("srcDir", unit.sourceDirection)
         attributes.add("trgDir", unit.targetDirection)
         attributes.add("type", unit.type)
-        attributes.add(xml: "lang", unit.language?.value)
-        attributes.add(xml: "space", unit.space)
+        attributes.add("xml:lang", unit.language?.value)
+        attributes.add("xml:space", unit.space)
         attributes.list += unit.extensions.attributes
         var children = unit.extensions.elements
         if !unit.notes.isEmpty {
@@ -217,7 +217,7 @@ extension OASIS.XLIFF.Writer {
                 attributes.add("priority", note.priority)
                 attributes.list += note.extensions.attributes
                 return W3C.XML.Element(
-                    name: W3C.XML.Name(local: "note"),
+                    name: "note",
                     attributes: attributes.list,
                     content: note.text.isEmpty ? [] : [.text(note.text)],
                     namespaces: Self.prefixed(note.extensions.namespaces)
@@ -231,9 +231,9 @@ extension OASIS.XLIFF.Writer {
         var attributes = Attributes()
         attributes.add("id", data.id)
         attributes.add("dir", data.direction)
-        attributes.add(xml: "space", data.space)
+        attributes.add("xml:space", data.space)
         return W3C.XML.Element(
-            name: W3C.XML.Name(local: "data"),
+            name: "data",
             attributes: attributes.list,
             content: inline(data.content),
             namespaces: Self.prefixed(data.namespaces)
@@ -241,7 +241,7 @@ extension OASIS.XLIFF.Writer {
     }
 
     func pair(
-        _ name: String,
+        _ name: W3C.XML.Name,
         attributes: Attributes,
         namespaces: [W3C.XML.Namespace],
         source: OASIS.XLIFF.Source,
@@ -249,11 +249,11 @@ extension OASIS.XLIFF.Writer {
         line: String
     ) -> W3C.XML.Element {
         var sourceAttributes = Attributes()
-        sourceAttributes.add(xml: "lang", source.language?.value)
-        sourceAttributes.add(xml: "space", source.space)
+        sourceAttributes.add("xml:lang", source.language?.value)
+        sourceAttributes.add("xml:space", source.space)
         var children = [
             W3C.XML.Element(
-                name: W3C.XML.Name(local: "source"),
+                name: "source",
                 attributes: sourceAttributes.list,
                 content: inline(source.content),
                 namespaces: Self.prefixed(source.namespaces)
@@ -261,12 +261,12 @@ extension OASIS.XLIFF.Writer {
         ]
         if let target {
             var targetAttributes = Attributes()
-            targetAttributes.add(xml: "lang", target.language?.value)
-            targetAttributes.add(xml: "space", target.space)
+            targetAttributes.add("xml:lang", target.language?.value)
+            targetAttributes.add("xml:space", target.space)
             targetAttributes.add("order", target.order)
             children.append(
                 W3C.XML.Element(
-                    name: W3C.XML.Name(local: "target"),
+                    name: "target",
                     attributes: targetAttributes.list,
                     content: inline(target.content),
                     namespaces: Self.prefixed(target.namespaces)

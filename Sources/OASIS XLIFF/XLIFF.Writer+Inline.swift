@@ -130,17 +130,17 @@ extension OASIS.XLIFF.Writer {
     func codePoint(_ point: OASIS.XLIFF.CodePoint) -> W3C.XML.Element {
         var attributes = Attributes()
         attributes.add("hex", point.hex)
-        return W3C.XML.Element(name: W3C.XML.Name(local: "cp"), attributes: attributes.list)
+        return W3C.XML.Element(name: "cp", attributes: attributes.list)
     }
 
     func element(
-        _ name: String,
+        _ name: W3C.XML.Name,
         _ attributes: Attributes,
         _ extensions: OASIS.XLIFF.Extensions,
         content: [W3C.XML.Content] = []
     ) -> W3C.XML.Element {
         W3C.XML.Element(
-            name: W3C.XML.Name(local: name),
+            name: name,
             attributes: attributes.list + extensions.attributes,
             content: content,
             namespaces: Self.prefixed(extensions.namespaces)

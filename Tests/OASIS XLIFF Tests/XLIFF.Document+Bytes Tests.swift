@@ -3,8 +3,8 @@ import Testing
 
 extension `XLIFF.Document Tests` {
 
-    static func written(_ document: OASIS.XLIFF.Document) -> String {
-        String(decoding: document.bytes, as: UTF8.self)
+    static func written(_ document: OASIS.XLIFF.Document) throws -> String {
+        String(decoding: try document.bytes, as: UTF8.self)
     }
 
     static func written(_ content: [OASIS.XLIFF.Inline]) throws -> String {
@@ -13,7 +13,7 @@ extension `XLIFF.Document Tests` {
             sourceLanguage: try IETF.BCP.`47`.Tag("en"),
             files: [OASIS.XLIFF.File(id: "f", nodes: [.unit(OASIS.XLIFF.Unit(id: "u", parts: [.segment(segment)]))])]
         )
-        let text = written(document)
+        let text = try written(document)
         let start = try #require(text.firstRange(of: "<source>"))
         let end = try #require(text.firstRange(of: "</source>"))
         return String(text[start.upperBound..<end.lowerBound])
@@ -64,7 +64,7 @@ extension `XLIFF.Document Tests` {
             </xliff>
             """
         let document = try `XLIFF.Document Tests`.parse(text)
-        #expect(`XLIFF.Document Tests`.written(document) == text)
+        #expect(try `XLIFF.Document Tests`.written(document) == text)
     }
 
     @Test
@@ -178,5 +178,15 @@ extension `XLIFF.Document Tests` {
     @Test
     func `a character XML cannot hold is written as cp, also from text put together by hand`() throws {
         #expect(try `XLIFF.Document Tests`.written([.text("a\u{1}b")]) == #"a<cp hex="0001"/>b"#)
+    }
+}
+
+extension `XLIFF.Document+Bytes Tests` {
+
+    @Test
+    func `a value XML cannot hold is refused instead of written`() throws {
+        var document = try `XLIFF.Document Tests`.parse(`XLIFF.Document Tests`.document(#"<unit id="u"><segment><source>A</source></segment></unit>"#, target: false))
+        document.files[0].extensions.attributes = [W3C.XML.Attribute(name: "a", value: "\u{1}")]
+        #expect(throws: W3C.XML.Encode.Error.character("\u{1}")) { try document.bytes }
     }
 }
