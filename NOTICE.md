@@ -1,0 +1,1 @@
+The tests read the documents of the OASIS XLIFF TC's XLIFF 2.1 test suite, from `xliff-21/test-suite` in [oasis-tcs/xliff-xliff-22](https://github.com/oasis-tcs/xliff-xliff-22), contributed under the OASIS IPR Policy. Copyright © OASIS Open.
