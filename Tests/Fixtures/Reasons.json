@@ -1,12 +1,5 @@
 [
   {
-    "place": "Sources/OASIS XLIFF/OASIS.XLIFF.Unit.swift targetText index",
-    "digest": "3022393896c4d74e-e73e4fca5067dee1",
-    "claim": "safe",
-    "reason": "The guard directly before it, parts.indices.contains(index), lets only an index of parts through, and parts is not changed between the two.",
-    "writer": 9880
-  },
-  {
     "place": "Sources/OASIS XLIFF/XLIFF.Inline.swift content index",
     "digest": "8ce35663377b541e-f1f70dbd8082316c",
     "claim": "safe",
